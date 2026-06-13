@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Song Detective</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">Song Detective MVP</p>
+          <h1>Audio case board for a custom song catalog</h1>
+          <p class="subhead">Index the downloaded tracks, upload a mystery clip, and inspect ranked fingerprint evidence plus a Creator/Producer Lens.</p>
+        </div>
+        <button id="indexButton" class="primary">Index Training Songs</button>
+      </section>
+
+      <section class="grid">
+        <div class="panel">
+          <div class="panel-header">
+            <h2>Detect</h2>
+            <span id="catalogCount" class="badge">Catalog loading</span>
+          </div>
+          <form id="caseForm">
+            <label for="clipInput">Mystery audio clip</label>
+            <input id="clipInput" name="file" type="file" accept="audio/*" required />
+            <button class="primary" type="submit">Run Detection</button>
+          </form>
+          <div id="status" class="status">Ready for a case.</div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <h2>Catalog</h2>
+            <span class="badge">Training set</span>
+          </div>
+          <div id="trackList" class="track-list"></div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Case Results</h2>
+          <span id="caseState" class="badge">No active case</span>
+        </div>
+        <div id="results" class="results empty">Upload a clip to see ranked candidates.</div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Creator/Producer Lens</h2>
+          <span class="badge">After identification</span>
+        </div>
+        <div id="lens" class="lens empty">Select a result to analyze production clues.</div>
+      </section>
+    </main>
+    <script src="/static/app.js"></script>
+  </body>
+</html>

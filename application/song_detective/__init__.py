@@ -1,0 +1,2 @@
+"""Song Detective MVP package."""
+
