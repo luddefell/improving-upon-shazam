@@ -25,7 +25,7 @@ Implementation translation:
 
 - MVP does not claim transformed-audio robustness yet.
 - The data model and API keep a place for `embedding_score`.
-- The next research sprint should train/evaluate on augmented versions of the 74 downloaded tracks: time stretch, pitch shift, compression, filtering, and room/mic simulation.
+- The next research sprint should train/evaluate on augmented versions of the downloaded catalog: time stretch, pitch shift, compression, filtering, and room/mic simulation.
 
 ### MERT: Acoustic Music Understanding Model
 
@@ -57,7 +57,7 @@ Implementation translation:
 
 ## Findings From The Current Downloaded Training Set
 
-The local folder contains 74 MP3 tracks, enough for a persuasive recruiter demo but not enough for research-grade retrieval claims. It is best used as:
+The local folder currently contains hundreds of MP3 tracks. The MVP indexes a fast recruiter-demo subset by default, while the indexer can be run in full-catalog mode. This set is enough for a persuasive workflow demo but not enough for research-grade retrieval claims. It is best used as:
 
 - a custom catalog proving upload/index/match workflow,
 - a sanity set for exact-recording matching,
@@ -75,9 +75,17 @@ Add a two-stage hybrid recognizer:
 
 The contribution is not "AI Shazam." It is a transparent hybrid: exact evidence when exact evidence exists, neural robustness when transformations break the classic assumptions, and clue-based search when audio is missing or ambiguous.
 
+## MVP Clue-Ranking Bridge
+
+The current MVP now includes a deliberately small clue-ranking bridge. Saved clue text is tokenized and compared against the metadata of the current fingerprint candidates, then fused with the fingerprint confidence. This is not a substitute for CLAP or MuQ-MuLan, because it cannot understand semantic descriptions like "melancholy piano ballad" unless those words appear in metadata. Its job is to make the detective workflow concrete today: clues become visible ranked suggestions, while the research path remains a shared audio-text embedding model for true semantic clue retrieval.
+
 ## MVP Scope Boundary
 
 The current MVP implements stage 1 and the product experience around it. Stage 2 is specified but not bundled because it requires model weights, augmentation training, evaluation datasets, and more compute than the local app needs for a recruiter-facing demonstration.
+
+For the current local evidence snapshot, see [MVP_EVALUATION.md](MVP_EVALUATION.md). That report is generated from the live index and should be refreshed after changing the catalog, fingerprint parameters, or clue-ranking logic.
+
+For implementation scope and deferred architecture decisions, see [ARCHITECTURE_HANDOFF.md](ARCHITECTURE_HANDOFF.md).
 
 ## References
 

@@ -1,0 +1,130 @@
+{
+  "cases": {
+    "4f7f5ccc-430d-4357-a523-21f7197053ef": {
+      "case_id": "4f7f5ccc-430d-4357-a523-21f7197053ef",
+      "clip_fingerprints": 49545,
+      "clue_suggestions": [],
+      "clues": [
+        {
+          "created_at": "2026-06-14T06:30:14.779158+00:00",
+          "values": {
+            "era": "Rock",
+            "lyrics": "Thunder",
+            "memory": "guitar intro,",
+            "mood": "loud,violent"
+          }
+        },
+        {
+          "created_at": "2026-06-14T06:30:25.143091+00:00",
+          "values": {
+            "era": "",
+            "lyrics": "",
+            "memory": "",
+            "mood": ""
+          }
+        }
+      ],
+      "created_at": "2026-06-14T06:30:06.500475+00:00",
+      "matches": [
+        {
+          "aligned_hashes": 1338,
+          "artist": "Adele",
+          "best_offset_bins": 27,
+          "confidence": 0.2573,
+          "display_title": "Adele - When We Were Young",
+          "duration_seconds": 290.928,
+          "evidence": [
+            "1338 hashes agree on one time offset.",
+            "323470 total hash hits in the catalog track.",
+            "0.4% of hits support the strongest alignment."
+          ],
+          "filename": "Adele - When We Were Young.mp3",
+          "offset_agreement": 0.0041,
+          "raw_hash_hits": 323470,
+          "title": "When We Were Young",
+          "track_id": "2f05f9e5-5a74-544b-b3ae-7ee72f96819c"
+        },
+        {
+          "aligned_hashes": 1195,
+          "artist": "Arctic Monkeys",
+          "best_offset_bins": -31,
+          "confidence": 0.2297,
+          "display_title": "Arctic Monkeys - Why'd You Only Call Me When You're High",
+          "duration_seconds": 161.16,
+          "evidence": [
+            "1195 hashes agree on one time offset.",
+            "396852 total hash hits in the catalog track.",
+            "0.3% of hits support the strongest alignment."
+          ],
+          "filename": "Arctic Monkeys - Why'd You Only Call Me When You're High.mp3",
+          "offset_agreement": 0.003,
+          "raw_hash_hits": 396852,
+          "title": "Why'd You Only Call Me When You're High",
+          "track_id": "cd65a5b7-34c2-5fb2-bd2c-f33ab6ca7356"
+        },
+        {
+          "aligned_hashes": 1147,
+          "artist": "Ariana Grande",
+          "best_offset_bins": 31,
+          "confidence": 0.2207,
+          "display_title": "Ariana Grande - One Last Time",
+          "duration_seconds": 197.304,
+          "evidence": [
+            "1147 hashes agree on one time offset.",
+            "285073 total hash hits in the catalog track.",
+            "0.4% of hits support the strongest alignment."
+          ],
+          "filename": "Ariana Grande - One Last Time.mp3",
+          "offset_agreement": 0.004,
+          "raw_hash_hits": 285073,
+          "title": "One Last Time",
+          "track_id": "83be09ce-1c0b-56b0-a588-50981b809e05"
+        },
+        {
+          "aligned_hashes": 830,
+          "artist": "Adele",
+          "best_offset_bins": -120,
+          "confidence": 0.1602,
+          "display_title": "Adele - Easy On Me",
+          "duration_seconds": 224.736,
+          "evidence": [
+            "830 hashes agree on one time offset.",
+            "136257 total hash hits in the catalog track.",
+            "0.6% of hits support the strongest alignment."
+          ],
+          "filename": "Adele - Easy On Me.mp3",
+          "offset_agreement": 0.0061,
+          "raw_hash_hits": 136257,
+          "title": "Easy On Me",
+          "track_id": "11fc527d-779f-522c-86da-965973217924"
+        },
+        {
+          "aligned_hashes": 814,
+          "artist": "Adele",
+          "best_offset_bins": -189,
+          "confidence": 0.1566,
+          "display_title": "Adele - Hello",
+          "duration_seconds": 295.536,
+          "evidence": [
+            "814 hashes agree on one time offset.",
+            "283950 total hash hits in the catalog track.",
+            "0.3% of hits support the strongest alignment."
+          ],
+          "filename": "Adele - Hello.mp3",
+          "offset_agreement": 0.0029,
+          "raw_hash_hits": 283950,
+          "title": "Hello",
+          "track_id": "8fe4e173-7e0f-5e3c-b6d9-0b29b072179e"
+        }
+      ],
+      "notes": [
+        "Top candidate is below confidence threshold at 26%.",
+        "Use clue capture, transformed-audio embeddings, or a larger catalog index next."
+      ],
+      "original_filename": "Nirvana - Come As You Are - Remastered.mp3",
+      "status": "uncertain_match",
+      "updated_at": "2026-06-14T06:30:25.143134+00:00",
+      "upload_path": "/Users/ludde/Documents/Shazam App/application/data/uploads/4f7f5ccc-430d-4357-a523-21f7197053ef.mp3"
+    }
+  }
+}

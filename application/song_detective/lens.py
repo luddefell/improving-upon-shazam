@@ -6,11 +6,13 @@ import numpy as np
 from scipy import signal
 
 from .audio import decode_audio, duration_seconds
+from .metadata import parse_track_metadata
 
 KEYS = ["C", "C#/Db", "D", "D#/Eb", "E", "F", "F#/Gb", "G", "G#/Ab", "A", "A#/Bb", "B"]
 
 
 def analyze_track(path: Path) -> dict:
+    metadata = parse_track_metadata(path)
     duration = duration_seconds(path)
     sample_rate, samples = decode_audio(path, max_seconds=90)
     if len(samples) == 0:
@@ -34,6 +36,9 @@ def analyze_track(path: Path) -> dict:
 
     return {
         "track_name": path.stem,
+        "artist": metadata["artist"],
+        "title": metadata["title"],
+        "display_title": metadata["display_title"],
         "duration_seconds": round(duration or (len(samples) / sample_rate), 2),
         "bpm_estimate": tempo,
         "key_estimate": key,
@@ -49,8 +54,12 @@ def analyze_track(path: Path) -> dict:
 
 
 def _empty_lens(path: Path, duration: float | None) -> dict:
+    metadata = parse_track_metadata(path)
     return {
         "track_name": path.stem,
+        "artist": metadata["artist"],
+        "title": metadata["title"],
+        "display_title": metadata["display_title"],
         "duration_seconds": duration,
         "bpm_estimate": None,
         "key_estimate": "unknown",

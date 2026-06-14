@@ -36,6 +36,13 @@
             <h2>Catalog</h2>
             <span class="badge">Training set</span>
           </div>
+          <form id="catalogForm" class="compact-form">
+            <label for="catalogInput">Reference track</label>
+            <input id="catalogInput" name="file" type="file" accept="audio/*" required />
+            <button class="primary" type="submit">Upload Reference</button>
+          </form>
+          <div id="catalogStatus" class="status">Downloaded songs are used as the default training catalog.</div>
+          <div id="catalogStats" class="mini-metrics"></div>
           <div id="trackList" class="track-list"></div>
         </div>
       </section>
@@ -46,6 +53,35 @@
           <span id="caseState" class="badge">No active case</span>
         </div>
         <div id="results" class="results empty">Upload a clip to see ranked candidates.</div>
+      </section>
+
+      <section class="grid">
+        <div class="panel">
+          <div class="panel-header">
+            <h2>Clue Capture</h2>
+            <span id="clueState" class="badge">Waiting for case</span>
+          </div>
+          <form id="clueForm">
+            <label for="memoryInput">What do you remember?</label>
+            <input id="memoryInput" name="memory" type="text" placeholder="guitar intro, chorus melody, heard in a movie" />
+            <label for="moodInput">Mood or setting</label>
+            <input id="moodInput" name="mood" type="text" placeholder="sad, club track, road-trip song" />
+            <label for="eraInput">Era or context</label>
+            <input id="eraInput" name="era" type="text" placeholder="2010s, TikTok, radio pop" />
+            <label for="lyricsInput">Lyric fragment</label>
+            <input id="lyricsInput" name="lyrics" type="text" placeholder="one line you can remember" />
+            <button class="primary" type="submit">Save Clues</button>
+          </form>
+          <div id="clueStatus" class="status">Clues support the research path for audio-text retrieval.</div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <h2>Recent Cases</h2>
+            <span class="badge">Persistent MVP log</span>
+          </div>
+          <div id="caseHistory" class="track-list empty">No saved cases yet.</div>
+        </div>
       </section>
 
       <section class="panel">

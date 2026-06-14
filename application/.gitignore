@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.DS_Store
+data/uploads/
+data/internal_uploads/
+data/catalog_uploads/
+data/demo_clips/

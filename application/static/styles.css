@@ -114,6 +114,12 @@ form {
   gap: 12px;
 }
 
+.compact-form {
+  margin-bottom: 14px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+
 label {
   color: var(--muted);
   font-size: 0.9rem;
@@ -124,6 +130,14 @@ input[type="file"] {
   padding: 12px;
   background: var(--field);
   border: 1px solid transparent;
+}
+
+input[type="text"] {
+  min-height: 44px;
+  padding: 10px 12px;
+  background: var(--field);
+  border: 1px solid transparent;
+  font: inherit;
 }
 
 button {
@@ -161,23 +175,59 @@ button.primary:hover {
   gap: 8px;
 }
 
+.mini-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin: 14px 0;
+}
+
+.mini-metric {
+  min-height: 64px;
+  padding: 10px;
+  background: var(--field);
+}
+
+.mini-metric span {
+  display: block;
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.mini-metric strong {
+  display: block;
+  margin-top: 8px;
+  font-size: 1rem;
+}
+
 .track-row,
+.history-row,
 .result-card {
   border: 1px solid var(--line);
   padding: 12px;
   background: #ffffff;
 }
 
-.track-row {
+.track-row,
+.history-row {
   display: flex;
   justify-content: space-between;
   gap: 12px;
+  width: 100%;
+  color: inherit;
+  text-align: left;
 }
 
 .track-row span,
+.history-row span,
 .meta {
   color: var(--muted);
   font-size: 0.86rem;
+}
+
+.history-row {
+  min-height: auto;
+  cursor: pointer;
 }
 
 .results {
@@ -190,10 +240,29 @@ button.primary:hover {
   gap: 12px;
 }
 
-.result-title {
+.state-card {
+  border-left: 4px solid var(--teal);
+}
+
+.state-card.uncertain-match {
+  border-left-color: var(--warm);
+}
+
+.state-card.no-match {
+  border-left-color: #da1e28;
+}
+
+.result-title,
+.suggestion-row {
   display: flex;
   justify-content: space-between;
   gap: 16px;
+}
+
+.suggestion-row {
+  align-items: flex-start;
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
 }
 
 .confidence {
@@ -257,7 +326,8 @@ button.primary:hover {
 @media (max-width: 760px) {
   .hero,
   .grid,
-  .lens-grid {
+  .lens-grid,
+  .mini-metrics {
     grid-template-columns: 1fr;
   }
 
