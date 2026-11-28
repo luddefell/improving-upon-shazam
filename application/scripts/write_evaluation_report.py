@@ -77,6 +77,8 @@ def _render_report(
 - Tracks indexed for the fast recruiter MVP subset: {indexed}
 - Indexed seconds per track: {catalog.get("indexed_seconds_per_track")}
 - Unique fingerprint hashes: {catalog.get("hash_count")}
+- Local embedding model: `{catalog.get("embedding_model", "n/a")}`
+- Embedded catalog tracks: {catalog.get("embedding_count", 0)}
 - Serialized index size: {index_mb:.1f} MB
 
 ## Known-Track Recognition Smoke Test
@@ -87,6 +89,8 @@ def _render_report(
 - Clip fingerprints extracted: {match_result["clip_fingerprints"]}
 - Top candidate: `{top_match.get("display_title", top_match.get("title", "none"))}`
 - Top confidence: {top_match.get("confidence", 0)}
+- Top local embedding similarity: {top_match.get("embedding_score", "n/a")}
+- Clip embedding model: `{match_result.get("clip_embedding_model", "n/a")}`
 - Aligned hashes: {top_match.get("aligned_hashes", 0)}
 - Best offset bins: {top_match.get("best_offset_bins", "n/a")}
 
@@ -110,11 +114,11 @@ These features are intentionally heuristic. They make the demo useful today whil
 - Clue score: {top_suggestion.get("score", 0)}
 - Suggestion source: `{top_suggestion.get("source", "n/a")}`
 
-The clue path currently fuses metadata-token overlap with fingerprint confidence. This is a product bridge, not a final research claim. The planned research upgrade is CLAP or MuQ-MuLan style audio-text retrieval over the catalog.
+The clue path currently fuses metadata-token overlap, local spectral embedding similarity, and fingerprint confidence. This is a product bridge, not a final research claim. The planned research upgrade is CLAP or MuQ-MuLan style audio-text retrieval over the catalog.
 
 ## Research Interpretation
 
-The MVP follows Avery Wang's fingerprinting pattern for fast, explainable exact matches. The separate neural-audio papers change the roadmap rather than the current claim: use MERT/MuQ embeddings for transformed-audio robustness and music understanding, then use CLAP/MuQ-MuLan for clue-based semantic retrieval.
+The MVP follows Avery Wang's fingerprinting pattern for fast, explainable exact matches and now includes a lightweight `spectral-stat-v1` embedding stage to exercise the orchestration path locally. The separate neural-audio papers still define the higher-quality roadmap: use MERT/MuQ embeddings for transformed-audio robustness and music understanding, then use CLAP/MuQ-MuLan for clue-based semantic retrieval.
 """
 
 

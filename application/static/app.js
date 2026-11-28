@@ -38,6 +38,7 @@ async function loadCatalogStats() {
   catalogStats.innerHTML = `
     <div class="mini-metric"><span>Indexed</span><strong>${stats.indexed_tracks}/${stats.training_track_total}</strong></div>
     <div class="mini-metric"><span>Hashes</span><strong>${stats.unique_hashes.toLocaleString()}</strong></div>
+    <div class="mini-metric"><span>Embeddings</span><strong>${stats.embedding_count} ${escapeHtml(stats.embedding_model || "")}</strong></div>
     <div class="mini-metric"><span>Window</span><strong>${stats.indexed_seconds_per_track}s</strong></div>
     <div class="mini-metric"><span>Index</span><strong>${stats.index_size_mb} MB</strong></div>
   `;
@@ -146,7 +147,10 @@ function renderResults(matches, status = "uncertain_match") {
               <strong>${index + 1}. ${escapeHtml(match.display_title || match.title)}</strong>
               <div class="meta">${escapeHtml(match.filename)}</div>
             </div>
-            <span class="confidence">${Math.round(match.confidence * 100)}%</span>
+            <span class="score-stack">
+              <span class="confidence">${formatPercent(match.confidence)} fingerprint</span>
+              <span class="meta">${formatPercent(match.embedding_score)} embedding</span>
+            </span>
           </div>
           <ul class="evidence">${evidence}</ul>
           <button class="primary" data-track-id="${match.track_id}">Open Producer Lens</button>
@@ -202,7 +206,10 @@ function renderClueSuggestions(suggestions) {
             <strong>${index + 1}. ${escapeHtml(item.display_title || item.title || "Unknown candidate")}</strong>
             <ul class="evidence">${evidence}</ul>
           </div>
-          <span class="confidence">${Math.round(item.score * 100)}%</span>
+          <span class="score-stack">
+            <span class="confidence">${formatPercent(item.score)} final</span>
+            <span class="meta">${formatPercent(item.embedding_score)} embedding</span>
+          </span>
         </div>
       `;
     })
@@ -285,6 +292,10 @@ async function loadCase(caseId) {
 
 function formatStatus(status) {
   return String(status || "unknown").replaceAll("_", " ");
+}
+
+function formatPercent(value) {
+  return value == null ? "n/a" : `${Math.round(Number(value) * 100)}%`;
 }
 
 loadCatalog().catch(() => {

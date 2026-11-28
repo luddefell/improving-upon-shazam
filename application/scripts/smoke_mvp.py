@@ -7,7 +7,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from song_detective.catalog import build_catalog_index, list_tracks, match_clip, producer_lens  # noqa: E402
+from song_detective.catalog import build_catalog_index, current_index_limit, list_tracks, match_clip, producer_lens  # noqa: E402
 from song_detective.cases import add_case_clues, create_case_record, load_cases, save_cases  # noqa: E402
 from song_detective.demo import make_demo_clip  # noqa: E402
 
@@ -15,7 +15,7 @@ SMOKE_CASE_ID = "smoke-mvp-case"
 
 
 def main() -> None:
-    catalog = build_catalog_index(max_tracks=24, progress=False)
+    catalog = build_catalog_index(max_tracks=current_index_limit(), progress=False)
     tracks = list_tracks()
     if not tracks:
         raise SystemExit("No indexed tracks available.")

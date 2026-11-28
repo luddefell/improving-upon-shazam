@@ -1,0 +1,37 @@
+# Local music catalog (never publish copyrighted source audio)
+*.mp3
+*.wav
+*.m4a
+*.aac
+*.aiff
+*.aif
+*.flac
+
+# Python
+.venv*/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# JavaScript / Next.js
+node_modules/
+.next/
+out/
+test-results/
+playwright-report/
+*.tsbuildinfo
+
+# Runtime data
+application/data/uploads/
+application/data/internal_uploads/
+application/data/catalog_uploads/
+application/data/demo_clips/
+application/data/fingerprint_index.pkl
+application/data/cases.json
+
+# Local configuration and OS files
+.env
+.env.local
+.env.*.local
+.DS_Store
+*.log

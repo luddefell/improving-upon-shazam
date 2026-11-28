@@ -1,68 +1,61 @@
-# Song Detective MVP
+# Song Detective Application
 
-Recruiter-facing MVP for local catalog song recognition. It indexes the MP3s in the parent workspace folder, matches uploaded clips against that catalog, and returns ranked evidence plus a Creator/Producer Lens.
+Song Detective is an explainable music-understanding product built around a MERT + MuQ + CLAP ensemble. The Next.js/Carbon interface is the portfolio surface; FastAPI owns inference, catalog indexing, evidence fusion, cases, and analysis.
 
-## What This MVP Includes
+## Model responsibilities
 
-- FastAPI product/API service with static browser UI.
-- Local MP3 training/catalog ingestion from `../*.mp3`.
-- Reference-track uploads through `POST /api/catalog/tracks`.
-- Shazam-style constellation fingerprint prototype.
-- Ranked match results with offset agreement, confidence, and evidence.
-- Persistent case history and clue capture backed by local JSON storage.
-- Producer Lens with duration, tempo estimate, key estimate, energy curve, and descriptive tags.
-- Research notes in [RESEARCH_FINDINGS.md](RESEARCH_FINDINGS.md).
-- Reproducible MVP evidence in [MVP_EVALUATION.md](MVP_EVALUATION.md).
-- Architecture handoff in [ARCHITECTURE_HANDOFF.md](ARCHITECTURE_HANDOFF.md).
+| Model | Representation | Product role |
+| --- | ---: | --- |
+| MERT-v1-95M | 768-D | Music-specific acoustic, timbral, rhythmic, and pitch-aware similarity |
+| MuQ-large | 1024-D | Robust self-supervised MIR representation and transformation evidence |
+| CLAP HTSAT | 512-D | Audio-text retrieval and zero-shot human-readable music profiles |
 
-## Quick Start
+Vectors are L2-normalized, retained separately for attribution, and concatenated with equal model-block weighting into a 2,304-D late-fusion vector. Fingerprinting supports exact identity verification but does not define the project story.
 
-From this `application` folder:
+## Local development
 
 ```bash
-python3 scripts/check_environment.py
-python3 scripts/index_catalog.py
-python3 scripts/make_demo_clip.py
-python3 scripts/smoke_mvp.py
-python3 scripts/smoke_demo_states.py
-python3 scripts/write_evaluation_report.py
-python3 -m uvicorn song_detective.api:app --reload --port 8000
+make setup
+make dev
 ```
 
-Then open:
+- Portfolio UI: `http://127.0.0.1:3000`
+- FastAPI docs: `http://127.0.0.1:8000/docs`
+- Model registry: `http://127.0.0.1:8000/api/models`
 
-```text
-http://127.0.0.1:8000
-```
+Without the optional ML dependencies, the service reports each missing runtime and uses `spectral-stat-v1` only as a clearly labeled development fallback.
 
-If `python3 scripts/check_environment.py` reports missing FastAPI/Uvicorn even though Anaconda is installed, use the known-good interpreter observed in this workspace:
+## GPU production profile
+
+Recommended: NVIDIA GPU with 24 GB VRAM, 32 GB RAM, and 20 GB free model/cache storage.
 
 ```bash
-/opt/anaconda3/bin/python scripts/check_environment.py
-/opt/anaconda3/bin/python scripts/smoke_mvp.py
-/opt/anaconda3/bin/python -m uvicorn song_detective.api:app --reload --port 8000
+make gpu-up
 ```
 
-## Demo Flow
+The container runs CUDA PyTorch, installs `requirements-ml.txt`, activates all three adapters, mounts the local catalog read-only, persists runtime data, and caches model checkpoints in a Docker volume. MuQ runs in fp32 per its official inference guidance.
 
-1. Click **Index Training Songs** or run `python3 scripts/index_catalog.py`.
-2. Optionally run `python3 scripts/make_demo_clip.py` to create a short mystery clip from an indexed song.
-3. Optionally upload an extra reference track into the catalog.
-4. Upload one of the downloaded MP3s, or the generated short clip from `application/data/demo_clips`.
-5. Review the ranked case board and evidence.
-6. Add clues when confidence is low or when you want to preserve remembered context.
-7. Open the Creator/Producer Lens for the top result.
-
-To verify both primary demo states without the browser:
+## Catalog workflow
 
 ```bash
-python3 scripts/smoke_demo_states.py
+make index
 ```
 
-## API Surface
+Each indexed track stores:
 
-Product-facing MVP endpoints:
+- MERT, MuQ, and CLAP vectors
+- fused ensemble vector
+- CLAP zero-shot profile
+- CLAP semantic retrieval vector
+- constellation hashes and metadata
 
+Rebuild the index whenever model IDs or `SONG_DETECTIVE_MODEL_STACK` change.
+
+## API surface
+
+- `GET /api/models` — model provenance, state, dimensions, capability, licensing, and hardware profile
+- `POST /api/models/analyze` — direct model analysis for an uploaded clip
+- `POST /api/catalog/index`
 - `POST /api/catalog/tracks`
 - `GET /api/catalog/tracks`
 - `GET /api/catalog/stats`
@@ -72,20 +65,23 @@ Product-facing MVP endpoints:
 - `POST /api/cases/{case_id}/clues`
 - `GET /api/cases/{case_id}/producer-lens`
 
-Internal ML/audio-service endpoints:
+Uploads are extension-checked, streamed, capped at 50 MiB by default, and cleaned up after an oversized partial write.
 
-- `POST /internal/index-track`
-- `POST /internal/match-clip`
-- `GET /internal/analyze-track`
+## Configuration
 
-## Notes
+See `.env.example`. Important model variables:
 
-By default, indexing uses a recruiter-demo subset of 24 downloaded songs, always includes uploaded reference tracks, and fingerprints 18 seconds per track so first run stays practical. To index every downloaded song:
+- `SONG_DETECTIVE_MODEL_STACK=mert,muq,clap`
+- `SONG_DETECTIVE_MODEL_DEVICE=auto|cuda|mps|cpu`
+- `SONG_DETECTIVE_MERT_MODEL=m-a-p/MERT-v1-95M`
+- `SONG_DETECTIVE_MUQ_MODEL=OpenMuQ/MuQ-large-msd-iter`
+- `SONG_DETECTIVE_CLAP_MODEL=laion/clap-htsat-unfused`
+- `SONG_DETECTIVE_WORKSPACE_ROOT=/path/to/catalog`
+
+## Verification
 
 ```bash
-python3 scripts/index_catalog.py --full
+make test
 ```
 
-This MVP uses `ffmpeg` to decode MP3 files into temporary WAV files, with a limited `afconvert` fallback for local experimentation.
-
-The classic fingerprint engine is intentionally the baseline. MERT, MuQ, MuQ-MuLan, and CLAP are documented as next-stage embedding layers rather than bundled, because this local MVP currently has no model weights or GPU runtime.
+The local suite verifies adapter selection, fusion math, per-model score attribution, API behavior, persistence, DSP, TypeScript, lint, and frontend production build. Use the CUDA profile for end-to-end checkpoint inference and performance benchmarking.

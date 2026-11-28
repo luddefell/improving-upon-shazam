@@ -10,12 +10,12 @@ from scipy.io import wavfile
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from song_detective.catalog import build_catalog_index, list_tracks, match_clip  # noqa: E402
+from song_detective.catalog import build_catalog_index, current_index_limit, list_tracks, match_clip  # noqa: E402
 from song_detective.demo import DEMO_CLIP_DIR, make_demo_clip  # noqa: E402
 
 
 def main() -> None:
-    build_catalog_index(max_tracks=24, progress=False)
+    build_catalog_index(max_tracks=current_index_limit(), progress=False)
     target = _pick_demo_track(list_tracks())
     known_clip = make_demo_clip(target)
     known_result = match_clip(known_clip, top_k=3)

@@ -44,7 +44,8 @@ MuQ targets self-supervised music representation learning, and MuQ-MuLan extends
 Implementation translation:
 
 - The MVP includes clue capture in the API shape and UI copy.
-- The next layer should embed both catalog audio and text clues in a shared space, using MuQ-MuLan or CLAP-style retrieval.
+- The MVP now includes `semantic-hash-clap-bridge-v1`, a lightweight shared clue/catalog vector that proves the retrieval path locally.
+- The next layer should replace that bridge with catalog audio and text clues embedded in a shared pretrained space, using MuQ-MuLan or CLAP-style retrieval.
 
 ### CLAP: Audio-Text Retrieval
 
@@ -53,7 +54,7 @@ CLAP-style audio-text embeddings are the research path for turning natural-langu
 Implementation translation:
 
 - Keep exact audio matching separate from clue/semantic search.
-- Rank fusion should combine `fingerprint_score`, `embedding_score`, and `clue_score`, instead of forcing one model to solve every case.
+- Rank fusion should combine `fingerprint_score`, `embedding_score`, `clue_score`, and `semantic_clue_score`, instead of forcing one model to solve every case.
 
 ## Findings From The Current Downloaded Training Set
 
@@ -77,11 +78,11 @@ The contribution is not "AI Shazam." It is a transparent hybrid: exact evidence 
 
 ## MVP Clue-Ranking Bridge
 
-The current MVP now includes a deliberately small clue-ranking bridge. Saved clue text is tokenized and compared against the metadata of the current fingerprint candidates, then fused with the fingerprint confidence. This is not a substitute for CLAP or MuQ-MuLan, because it cannot understand semantic descriptions like "melancholy piano ballad" unless those words appear in metadata. Its job is to make the detective workflow concrete today: clues become visible ranked suggestions, while the research path remains a shared audio-text embedding model for true semantic clue retrieval.
+The current MVP now includes a deliberately small clue-ranking bridge. Saved clue text is embedded into a compact local semantic vector and compared against catalog-wide track vectors built from metadata plus lightweight audio descriptors. This is not a substitute for pretrained CLAP or MuQ-MuLan, because its semantics are local and rule-guided. Its job is to make the detective workflow concrete today: clues become visible ranked suggestions beyond the first fingerprint candidates, while the research path remains a shared pretrained audio-text embedding model for true semantic clue retrieval.
 
 ## MVP Scope Boundary
 
-The current MVP implements stage 1 and the product experience around it. Stage 2 is specified but not bundled because it requires model weights, augmentation training, evaluation datasets, and more compute than the local app needs for a recruiter-facing demonstration.
+The current MVP implements stage 1, a local spectral embedding bridge, and a local semantic clue bridge around the product experience. The pretrained version of stage 2 is specified but not bundled because it requires model weights, augmentation training, evaluation datasets, and more compute than the local app needs for a recruiter-facing demonstration.
 
 For the current local evidence snapshot, see [MVP_EVALUATION.md](MVP_EVALUATION.md). That report is generated from the live index and should be refreshed after changing the catalog, fingerprint parameters, or clue-ranking logic.
 

@@ -1,3 +1,4 @@
+from io import BytesIO
 from pathlib import Path
 
 from song_detective import catalog
@@ -53,6 +54,20 @@ def test_save_catalog_upload_rejects_unsupported_suffix(tmp_path, monkeypatch):
             raise AssertionError("unsupported upload should fail")
 
 
+def test_save_catalog_upload_removes_partial_file_when_too_large(tmp_path, monkeypatch):
+    monkeypatch.setattr(catalog, "CATALOG_UPLOAD_DIR", tmp_path)
+    monkeypatch.setattr(catalog, "MAX_UPLOAD_BYTES", 3)
+
+    try:
+        catalog.save_catalog_upload(source=BytesIO(b"audio"), filename="too-large.mp3")
+    except ValueError as exc:
+        assert "exceeds" in str(exc)
+    else:
+        raise AssertionError("oversized upload should fail")
+
+    assert list(tmp_path.iterdir()) == []
+
+
 def test_classify_match_status_thresholds():
     assert catalog.classify_match_status([]) == "no_match"
     assert catalog.classify_match_status([{"confidence": 0.1}]) == "no_match"
@@ -74,6 +89,8 @@ def test_catalog_stats_summarizes_index(tmp_path, monkeypatch):
         "indexed_track_limit": 24,
         "indexed_seconds_per_track": 18,
         "hash_count": 7,
+        "embedding_model": "spectral-stat-v1",
+        "embedding_count": 2,
         "errors": [],
     }
     import pickle
@@ -89,3 +106,5 @@ def test_catalog_stats_summarizes_index(tmp_path, monkeypatch):
     assert stats["uploaded_tracks_indexed"] == 1
     assert stats["track_fingerprints"] == 14
     assert stats["unique_hashes"] == 7
+    assert stats["embedding_model"] == "spectral-stat-v1"
+    assert stats["embedding_count"] == 2

@@ -1,0 +1,26 @@
+services:
+  music-model-api:
+    build:
+      context: ./application
+      dockerfile: Dockerfile.ml
+    ports:
+      - "8000:8000"
+    environment:
+      SONG_DETECTIVE_MODEL_STACK: mert,muq,clap
+      SONG_DETECTIVE_MODEL_DEVICE: cuda
+      SONG_DETECTIVE_WORKSPACE_ROOT: /workspace
+      SONG_DETECTIVE_CORS_ORIGINS: http://127.0.0.1:3000,http://localhost:3000
+    volumes:
+      - ./application/data:/app/data
+      - model-cache:/models/huggingface
+      - ./:/workspace:ro
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+
+volumes:
+  model-cache:

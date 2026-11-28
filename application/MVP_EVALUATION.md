@@ -7,6 +7,8 @@
 - Tracks indexed for the fast recruiter MVP subset: 24
 - Indexed seconds per track: 18
 - Unique fingerprint hashes: 157984
+- Local embedding model: `spectral-stat-v1`
+- Embedded catalog tracks: 24
 - Serialized index size: 10.9 MB
 
 ## Known-Track Recognition Smoke Test
@@ -17,6 +19,8 @@
 - Clip fingerprints extracted: 32985
 - Top candidate: `Adele - Rolling in the Deep`
 - Top confidence: 0.99
+- Top local embedding similarity: 0.9758
+- Clip embedding model: `spectral-stat-v1`
 - Aligned hashes: 4855
 - Best offset bins: 237
 
@@ -37,11 +41,11 @@ These features are intentionally heuristic. They make the demo useful today whil
 ## Detective Clue Smoke Test
 
 - Top clue suggestion: `Adele - Rolling in the Deep`
-- Clue score: 0.8979
-- Suggestion source: `fingerprint+clues`
+- Clue score: 0.9046
+- Suggestion source: `fingerprint+metadata-clues`
 
-The clue path currently fuses metadata-token overlap with fingerprint confidence. This is a product bridge, not a final research claim. The planned research upgrade is CLAP or MuQ-MuLan style audio-text retrieval over the catalog.
+The clue path currently fuses metadata-token overlap, local spectral embedding similarity, and fingerprint confidence. This is a product bridge, not a final research claim. The planned research upgrade is CLAP or MuQ-MuLan style audio-text retrieval over the catalog.
 
 ## Research Interpretation
 
-The MVP follows Avery Wang's fingerprinting pattern for fast, explainable exact matches. The separate neural-audio papers change the roadmap rather than the current claim: use MERT/MuQ embeddings for transformed-audio robustness and music understanding, then use CLAP/MuQ-MuLan for clue-based semantic retrieval.
+The MVP follows Avery Wang's fingerprinting pattern for fast, explainable exact matches and now includes a lightweight `spectral-stat-v1` embedding stage to exercise the orchestration path locally. The separate neural-audio papers still define the higher-quality roadmap: use MERT/MuQ embeddings for transformed-audio robustness and music understanding, then use CLAP/MuQ-MuLan for clue-based semantic retrieval.

@@ -1,5 +1,285 @@
 {
   "cases": {
+    "01e06ec1-b241-4480-944b-b1df1b73b197": {
+      "case_id": "01e06ec1-b241-4480-944b-b1df1b73b197",
+      "clip_fingerprints": 42649,
+      "clues": [],
+      "created_at": "2026-07-11T23:46:27.494840+00:00",
+      "matches": [
+        {
+          "aligned_hashes": 2510,
+          "artist": "Bad Bunny, Drake",
+          "best_offset_bins": -192,
+          "confidence": 0.5596,
+          "display_title": "Bad Bunny, Drake - MIA",
+          "duration_seconds": 210.72,
+          "embedding_model": "spectral-stat-v1",
+          "embedding_score": 0.974,
+          "evidence": [
+            "2510 hashes agree on one time offset.",
+            "942203 total hash hits in the catalog track.",
+            "0.3% of hits support the strongest alignment.",
+            "Local spectral embedding similarity is 97%."
+          ],
+          "filename": "Bad Bunny, Drake - MIA.mp3",
+          "offset_agreement": 0.0027,
+          "raw_hash_hits": 942203,
+          "title": "MIA",
+          "track_id": "e2ccf76e-b3a7-5c06-b21d-9e3e4680d03f"
+        },
+        {
+          "aligned_hashes": 2015,
+          "artist": "Calvin Harris, Dua Lipa",
+          "best_offset_bins": -5,
+          "confidence": 0.4498,
+          "display_title": "Calvin Harris, Dua Lipa - One Kiss (with Dua Lipa)",
+          "duration_seconds": 213.408,
+          "embedding_model": "spectral-stat-v1",
+          "embedding_score": 0.9365,
+          "evidence": [
+            "2015 hashes agree on one time offset.",
+            "384799 total hash hits in the catalog track.",
+            "0.5% of hits support the strongest alignment.",
+            "Local spectral embedding similarity is 94%."
+          ],
+          "filename": "Calvin Harris, Dua Lipa - One Kiss (with Dua Lipa).mp3",
+          "offset_agreement": 0.0052,
+          "raw_hash_hits": 384799,
+          "title": "One Kiss (with Dua Lipa)",
+          "track_id": "b8be8412-0e8c-5528-9717-7d3ad366be2e"
+        },
+        {
+          "aligned_hashes": 1718,
+          "artist": "Arctic Monkeys",
+          "best_offset_bins": 78,
+          "confidence": 0.3833,
+          "display_title": "Arctic Monkeys - 505",
+          "duration_seconds": 253.632,
+          "embedding_model": "spectral-stat-v1",
+          "embedding_score": 0.9489,
+          "evidence": [
+            "1718 hashes agree on one time offset.",
+            "471723 total hash hits in the catalog track.",
+            "0.4% of hits support the strongest alignment.",
+            "Local spectral embedding similarity is 95%."
+          ],
+          "filename": "Arctic Monkeys - 505.mp3",
+          "offset_agreement": 0.0036,
+          "raw_hash_hits": 471723,
+          "title": "505",
+          "track_id": "d35ba118-d880-57e4-9169-888716c3d0c2"
+        },
+        {
+          "aligned_hashes": 1685,
+          "artist": "Arctic Monkeys",
+          "best_offset_bins": 26,
+          "confidence": 0.376,
+          "display_title": "Arctic Monkeys - I Wanna Be Yours",
+          "duration_seconds": 183.984,
+          "embedding_model": "spectral-stat-v1",
+          "embedding_score": 0.9922,
+          "evidence": [
+            "1685 hashes agree on one time offset.",
+            "479459 total hash hits in the catalog track.",
+            "0.4% of hits support the strongest alignment.",
+            "Local spectral embedding similarity is 99%."
+          ],
+          "filename": "Arctic Monkeys - I Wanna Be Yours.mp3",
+          "offset_agreement": 0.0035,
+          "raw_hash_hits": 479459,
+          "title": "I Wanna Be Yours",
+          "track_id": "df9f4284-423a-5af6-964c-102b733f22c5"
+        },
+        {
+          "aligned_hashes": 1650,
+          "artist": "Beyonc\u00e9, JA\u0178-Z",
+          "best_offset_bins": -276,
+          "confidence": 0.3681,
+          "display_title": "Beyonc\u00e9, JA\u0178-Z - Crazy In Love (feat. JAY-Z)",
+          "duration_seconds": 236.784,
+          "embedding_model": "spectral-stat-v1",
+          "embedding_score": 0.9981,
+          "evidence": [
+            "1650 hashes agree on one time offset.",
+            "544973 total hash hits in the catalog track.",
+            "0.3% of hits support the strongest alignment.",
+            "Local spectral embedding similarity is 100%."
+          ],
+          "filename": "Beyonc\u00e9, JA\u0178-Z - Crazy In Love (feat. JAY-Z).mp3",
+          "offset_agreement": 0.003,
+          "raw_hash_hits": 544973,
+          "title": "Crazy In Love (feat. JAY-Z)",
+          "track_id": "77c8cd48-451e-55c5-8bd0-9d10eed663ee"
+        }
+      ],
+      "notes": [
+        "Top candidate has 56% confidence.",
+        "Fingerprint evidence is strong enough for the MVP match-found state."
+      ],
+      "orchestration": {
+        "active_stages": [
+          "classic_fingerprint_match",
+          "local_spectral_embedding_similarity"
+        ],
+        "pending_model_stages": [
+          "mert_embedding_similarity",
+          "muq_transformation_similarity",
+          "clap_semantic_clue_retrieval"
+        ],
+        "version": "0.3.0",
+        "weights": {
+          "embedding": 0.12,
+          "fingerprint": 0.68,
+          "metadata_clue": 0.2,
+          "semantic_clue": 0.0,
+          "transformation": 0.0
+        }
+      },
+      "original_filename": "Maroon 5 - This Love.mp3",
+      "status": "match_found",
+      "updated_at": "2026-07-11T23:46:27.494852+00:00",
+      "upload_path": "/Users/ludde/Documents/Shazam App/application/data/uploads/01e06ec1-b241-4480-944b-b1df1b73b197.mp3"
+    },
+    "3593bef7-24c6-449e-8f8f-4549a741ec04": {
+      "case_id": "3593bef7-24c6-449e-8f8f-4549a741ec04",
+      "clip_fingerprints": 48825,
+      "clues": [],
+      "created_at": "2026-07-11T23:48:13.872448+00:00",
+      "matches": [
+        {
+          "aligned_hashes": 48825,
+          "artist": "Adele",
+          "best_offset_bins": 0,
+          "confidence": 0.99,
+          "display_title": "Adele - Hello",
+          "duration_seconds": 295.536,
+          "embedding_model": "spectral-stat-v1",
+          "embedding_score": 1.0,
+          "evidence": [
+            "48825 hashes agree on one time offset.",
+            "1122111 total hash hits in the catalog track.",
+            "4.3% of hits support the strongest alignment.",
+            "Local spectral embedding similarity is 100%."
+          ],
+          "filename": "Adele - Hello.mp3",
+          "offset_agreement": 0.0435,
+          "raw_hash_hits": 1122111,
+          "title": "Hello",
+          "track_id": "8fe4e173-7e0f-5e3c-b6d9-0b29b072179e"
+        },
+        {
+          "aligned_hashes": 3386,
+          "artist": "David Kushner",
+          "best_offset_bins": 71,
+          "confidence": 0.6596,
+          "display_title": "David Kushner - Daylight",
+          "duration_seconds": 213.0,
+          "embedding_model": "spectral-stat-v1",
+          "embedding_score": 0.9799,
+          "evidence": [
+            "3386 hashes agree on one time offset.",
+            "799166 total hash hits in the catalog track.",
+            "0.4% of hits support the strongest alignment.",
+            "Local spectral embedding similarity is 98%."
+          ],
+          "filename": "David Kushner - Daylight.mp3",
+          "offset_agreement": 0.0042,
+          "raw_hash_hits": 799166,
+          "title": "Daylight",
+          "track_id": "43d12840-ef8d-5602-8da3-5ffc62828403"
+        },
+        {
+          "aligned_hashes": 2455,
+          "artist": "Coldplay",
+          "best_offset_bins": -11,
+          "confidence": 0.4783,
+          "display_title": "Coldplay - Paradise",
+          "duration_seconds": 278.76,
+          "embedding_model": "spectral-stat-v1",
+          "embedding_score": 0.9455,
+          "evidence": [
+            "2455 hashes agree on one time offset.",
+            "730496 total hash hits in the catalog track.",
+            "0.3% of hits support the strongest alignment.",
+            "Local spectral embedding similarity is 95%."
+          ],
+          "filename": "Coldplay - Paradise.mp3",
+          "offset_agreement": 0.0034,
+          "raw_hash_hits": 730496,
+          "title": "Paradise",
+          "track_id": "a0bb7a86-5787-5c97-8131-dfbe94366277"
+        },
+        {
+          "aligned_hashes": 2211,
+          "artist": "DJ Snake, Justin Bieber",
+          "best_offset_bins": 10,
+          "confidence": 0.4309,
+          "display_title": "DJ Snake, Justin Bieber - Let Me Love You",
+          "duration_seconds": 205.992,
+          "embedding_model": "spectral-stat-v1",
+          "embedding_score": 0.9338,
+          "evidence": [
+            "2211 hashes agree on one time offset.",
+            "590330 total hash hits in the catalog track.",
+            "0.4% of hits support the strongest alignment.",
+            "Local spectral embedding similarity is 93%."
+          ],
+          "filename": "DJ Snake, Justin Bieber - Let Me Love You.mp3",
+          "offset_agreement": 0.0037,
+          "raw_hash_hits": 590330,
+          "title": "Let Me Love You",
+          "track_id": "abd36fa6-1805-538d-8b02-1102f4ffe389"
+        },
+        {
+          "aligned_hashes": 1854,
+          "artist": "Coldplay",
+          "best_offset_bins": 62,
+          "confidence": 0.3618,
+          "display_title": "Coldplay - Viva La Vida",
+          "duration_seconds": 242.4,
+          "embedding_model": "spectral-stat-v1",
+          "embedding_score": 0.9705,
+          "evidence": [
+            "1854 hashes agree on one time offset.",
+            "328658 total hash hits in the catalog track.",
+            "0.6% of hits support the strongest alignment.",
+            "Local spectral embedding similarity is 97%."
+          ],
+          "filename": "Coldplay - Viva La Vida.mp3",
+          "offset_agreement": 0.0056,
+          "raw_hash_hits": 328658,
+          "title": "Viva La Vida",
+          "track_id": "6363640f-4fbd-5a79-9c12-4be555329c16"
+        }
+      ],
+      "notes": [
+        "Top candidate has 99% confidence.",
+        "Fingerprint evidence is strong enough for the MVP match-found state."
+      ],
+      "orchestration": {
+        "active_stages": [
+          "classic_fingerprint_match",
+          "local_spectral_embedding_similarity"
+        ],
+        "pending_model_stages": [
+          "mert_embedding_similarity",
+          "muq_transformation_similarity",
+          "clap_semantic_clue_retrieval"
+        ],
+        "version": "0.3.0",
+        "weights": {
+          "embedding": 0.12,
+          "fingerprint": 0.68,
+          "metadata_clue": 0.2,
+          "semantic_clue": 0.0,
+          "transformation": 0.0
+        }
+      },
+      "original_filename": "Adele - Hello.mp3",
+      "status": "match_found",
+      "updated_at": "2026-07-11T23:48:13.872460+00:00",
+      "upload_path": "/Users/ludde/Documents/Shazam App/application/data/uploads/3593bef7-24c6-449e-8f8f-4549a741ec04.mp3"
+    },
     "4f7f5ccc-430d-4357-a523-21f7197053ef": {
       "case_id": "4f7f5ccc-430d-4357-a523-21f7197053ef",
       "clip_fingerprints": 49545,
@@ -125,6 +405,1350 @@
       "status": "uncertain_match",
       "updated_at": "2026-06-14T06:30:25.143134+00:00",
       "upload_path": "/Users/ludde/Documents/Shazam App/application/data/uploads/4f7f5ccc-430d-4357-a523-21f7197053ef.mp3"
+    },
+    "5018dfe7-374e-4423-b098-5a1b1c8f215e": {
+      "case_id": "5018dfe7-374e-4423-b098-5a1b1c8f215e",
+      "clip_fingerprints": 32985,
+      "clue_suggestions": [
+        {
+          "clue_score": 0.4444,
+          "display_title": "Adele - Rolling in the Deep",
+          "embedding_score": 0.9758,
+          "evidence": [
+            "Fingerprint candidate confidence contributes 99%.",
+            "Text clues overlap with catalog metadata at 44%.",
+            "Local spectral embeddings are fused now; MERT/MuQ/CLAP remain the next model layer."
+          ],
+          "fingerprint_score": 0.99,
+          "orchestration_version": "0.3.0",
+          "score": 0.8792,
+          "semantic_clue_score": null,
+          "source": "fingerprint+metadata-clues",
+          "title": "Rolling in the Deep",
+          "track_id": "cd66c51d-a56d-5107-b7c9-87eb0a8cc831",
+          "transformation_score": null
+        },
+        {
+          "clue_score": 0.1111,
+          "display_title": "Adele - When We Were Young",
+          "embedding_score": 0.9552,
+          "evidence": [
+            "Fingerprint candidate confidence contributes 65%.",
+            "Text clues overlap with catalog metadata at 11%.",
+            "Local spectral embeddings are fused now; MERT/MuQ/CLAP remain the next model layer."
+          ],
+          "fingerprint_score": 0.6533,
+          "orchestration_version": "0.3.0",
+          "score": 0.5811,
+          "semantic_clue_score": null,
+          "source": "fingerprint+metadata-clues",
+          "title": "When We Were Young",
+          "track_id": "2f05f9e5-5a74-544b-b3ae-7ee72f96819c",
+          "transformation_score": null
+        },
+        {
+          "clue_score": 0.1111,
+          "display_title": "Adele - Easy On Me",
+          "embedding_score": 0.9968,
+          "evidence": [
+            "Fingerprint candidate confidence contributes 50%.",
+            "Text clues overlap with catalog metadata at 11%.",
+            "Local spectral embeddings are fused now; MERT/MuQ/CLAP remain the next model layer."
+          ],
+          "fingerprint_score": 0.5032,
+          "orchestration_version": "0.3.0",
+          "score": 0.484,
+          "semantic_clue_score": null,
+          "source": "fingerprint+metadata-clues",
+          "title": "Easy On Me",
+          "track_id": "11fc527d-779f-522c-86da-965973217924",
+          "transformation_score": null
+        },
+        {
+          "clue_score": 0.0,
+          "display_title": "Arctic Monkeys - I Wanna Be Yours",
+          "embedding_score": 0.9961,
+          "evidence": [
+            "Fingerprint candidate confidence contributes 43%.",
+            "No direct metadata clue overlap; semantic CLAP/MuQ search is the research upgrade.",
+            "Local spectral embeddings are fused now; MERT/MuQ/CLAP remain the next model layer."
+          ],
+          "fingerprint_score": 0.4254,
+          "orchestration_version": "0.3.0",
+          "score": 0.4088,
+          "semantic_clue_score": null,
+          "source": "fingerprint+metadata-clues",
+          "title": "I Wanna Be Yours",
+          "track_id": "df9f4284-423a-5af6-964c-102b733f22c5",
+          "transformation_score": null
+        },
+        {
+          "clue_score": 0.1111,
+          "display_title": "Adele - Hello",
+          "embedding_score": 0.9582,
+          "evidence": [
+            "Fingerprint candidate confidence contributes 21%.",
+            "Text clues overlap with catalog metadata at 11%.",
+            "Local spectral embeddings are fused now; MERT/MuQ/CLAP remain the next model layer."
+          ],
+          "fingerprint_score": 0.2084,
+          "orchestration_version": "0.3.0",
+          "score": 0.2789,
+          "semantic_clue_score": null,
+          "source": "fingerprint+metadata-clues",
+          "title": "Hello",
+          "track_id": "8fe4e173-7e0f-5e3c-b6d9-0b29b072179e",
+          "transformation_score": null
+        }
+      ],
+      "clues": [
+        {
+          "created_at": "2026-06-14T22:58:51.849568+00:00",
+          "values": {
+            "era": "2010s",
+            "lyrics": "rolling in the deep",
+            "memory": "Adele rolling chorus",
+            "mood": "dramatic pop soul"
+          }
+        }
+      ],
+      "created_at": "2026-06-14T22:58:51.287241+00:00",
+      "matches": [
+        {
+          "aligned_hashes": 4855,
+          "artist": "Adele",
+          "best_offset_bins": 237,
+          "confidence": 0.99,
+          "display_title": "Adele - Rolling in the Deep",
+          "duration_seconds": 228.12,
+          "embedding_model": "spectral-stat-v1",
+          "embedding_score": 0.9758,
+          "evidence": [
+            "4855 hashes agree on one time offset.",
+            "317173 total hash hits in the catalog track.",
+            "1.5% of hits support the strongest alignment.",
+            "Local spectral embedding similarity is 98%."
+          ],
+          "filename": "Adele - Rolling in the Deep.mp3",
+          "offset_agreement": 0.0153,
+          "raw_hash_hits": 317173,
+          "title": "Rolling in the Deep",
+          "track_id": "cd66c51d-a56d-5107-b7c9-87eb0a8cc831"
+        },
+        {
+          "aligned_hashes": 2266,
+          "artist": "Adele",
+          "best_offset_bins": -10,
+          "confidence": 0.6533,
+          "display_title": "Adele - When We Were Young",
+          "duration_seconds": 290.928,
+          "embedding_model": "spectral-stat-v1",
+          "embedding_score": 0.9552,
+          "evidence": [
+            "2266 hashes agree on one time offset.",
+            "622082 total hash hits in the catalog track.",
+            "0.4% of hits support the strongest alignment.",
+            "Local spectral embedding similarity is 96%."
+          ],
+          "filename": "Adele - When We Were Young.mp3",
+          "offset_agreement": 0.0036,
+          "raw_hash_hits": 622082,
+          "title": "When We Were Young",
+          "track_id": "2f05f9e5-5a74-544b-b3ae-7ee72f96819c"
+        },
+        {
+          "aligned_hashes": 1743,
+          "artist": "Adele",
+          "best_offset_bins": 44,
+          "confidence": 0.5032,
+          "display_title": "Adele - Easy On Me",
+          "duration_seconds": 224.736,
+          "embedding_model": "spectral-stat-v1",
+          "embedding_score": 0.9968,
+          "evidence": [
+            "1743 hashes agree on one time offset.",
+            "271715 total hash hits in the catalog track.",
+            "0.6% of hits support the strongest alignment.",
+            "Local spectral embedding similarity is 100%."
+          ],
+          "filename": "Adele - Easy On Me.mp3",
+          "offset_agreement": 0.0064,
+          "raw_hash_hits": 271715,
+          "title": "Easy On Me",
+          "track_id": "11fc527d-779f-522c-86da-965973217924"
+        },
+        {
+          "aligned_hashes": 1473,
+          "artist": "Arctic Monkeys",
+          "best_offset_bins": 266,
+          "confidence": 0.4254,
+          "display_title": "Arctic Monkeys - I Wanna Be Yours",
+          "duration_seconds": 183.984,
+          "embedding_model": "spectral-stat-v1",
+          "embedding_score": 0.9961,
+          "evidence": [
+            "1473 hashes agree on one time offset.",
+            "228272 total hash hits in the catalog track.",
+            "0.7% of hits support the strongest alignment.",
+            "Local spectral embedding similarity is 100%."
+          ],
+          "filename": "Arctic Monkeys - I Wanna Be Yours.mp3",
+          "offset_agreement": 0.0065,
+          "raw_hash_hits": 228272,
+          "title": "I Wanna Be Yours",
+          "track_id": "df9f4284-423a-5af6-964c-102b733f22c5"
+        },
+        {
+          "aligned_hashes": 720,
+          "artist": "Adele",
+          "best_offset_bins": 113,
+          "confidence": 0.2084,
+          "display_title": "Adele - Hello",
+          "duration_seconds": 295.536,
+          "embedding_model": "spectral-stat-v1",
+          "embedding_score": 0.9582,
+          "evidence": [
+            "720 hashes agree on one time offset.",
+            "127368 total hash hits in the catalog track.",
+            "0.6% of hits support the strongest alignment.",
+            "Local spectral embedding similarity is 96%."
+          ],
+          "filename": "Adele - Hello.mp3",
+          "offset_agreement": 0.0057,
+          "raw_hash_hits": 127368,
+          "title": "Hello",
+          "track_id": "8fe4e173-7e0f-5e3c-b6d9-0b29b072179e"
+        }
+      ],
+      "notes": [
+        "Top candidate has 99% confidence.",
+        "Fingerprint evidence is strong enough for the MVP match-found state."
+      ],
+      "orchestration": {
+        "active_stages": [
+          "classic_fingerprint_match",
+          "local_spectral_embedding_similarity",
+          "metadata_clue_rerank"
+        ],
+        "pending_model_stages": [
+          "mert_embedding_similarity",
+          "muq_transformation_similarity",
+          "clap_semantic_clue_retrieval"
+        ],
+        "version": "0.3.0",
+        "weights": {
+          "embedding": 0.12,
+          "fingerprint": 0.68,
+          "metadata_clue": 0.2,
+          "semantic_clue": 0.0,
+          "transformation": 0.0
+        }
+      },
+      "original_filename": "Adele-Rolling-in-the-Deep-clip.mp3",
+      "status": "match_found",
+      "updated_at": "2026-06-14T22:58:51.849758+00:00",
+      "upload_path": "/Users/ludde/Documents/Shazam App/application/data/uploads/5018dfe7-374e-4423-b098-5a1b1c8f215e.mp3"
+    },
+    "68d13988-f052-4c4c-bc7b-61d8a803b674": {
+      "case_id": "68d13988-f052-4c4c-bc7b-61d8a803b674",
+      "clip_fingerprints": 32985,
+      "clue_suggestions": [
+        {
+          "clue_score": 0.4444,
+          "display_title": "Adele - Rolling in the Deep",
+          "embedding_score": 0.9758,
+          "evidence": [
+            "Fingerprint candidate confidence contributes 99%.",
+            "Text clues overlap with catalog metadata at 44%.",
+            "Local spectral embeddings are fused now; MERT/MuQ/CLAP remain the next model layer."
+          ],
+          "fingerprint_score": 0.99,
+          "orchestration_version": "0.3.0",
+          "score": 0.8792,
+          "semantic_clue_score": null,
+          "source": "fingerprint+metadata-clues",
+          "title": "Rolling in the Deep",
+          "track_id": "cd66c51d-a56d-5107-b7c9-87eb0a8cc831",
+          "transformation_score": null
+        },
+        {
+          "clue_score": 0.1111,
+          "display_title": "Adele - When We Were Young",
+          "embedding_score": 0.9552,
+          "evidence": [
+            "Fingerprint candidate confidence contributes 65%.",
+            "Text clues overlap with catalog metadata at 11%.",
+            "Local spectral embeddings are fused now; MERT/MuQ/CLAP remain the next model layer."
+          ],
+          "fingerprint_score": 0.6533,
+          "orchestration_version": "0.3.0",
+          "score": 0.5811,
+          "semantic_clue_score": null,
+          "source": "fingerprint+metadata-clues",
+          "title": "When We Were Young",
+          "track_id": "2f05f9e5-5a74-544b-b3ae-7ee72f96819c",
+          "transformation_score": null
+        },
+        {
+          "clue_score": 0.1111,
+          "display_title": "Adele - Easy On Me",
+          "embedding_score": 0.9968,
+          "evidence": [
+            "Fingerprint candidate confidence contributes 50%.",
+            "Text clues overlap with catalog metadata at 11%.",
+            "Local spectral embeddings are fused now; MERT/MuQ/CLAP remain the next model layer."
+          ],
+          "fingerprint_score": 0.5032,
+          "orchestration_version": "0.3.0",
+          "score": 0.484,
+          "semantic_clue_score": null,
+          "source": "fingerprint+metadata-clues",
+          "title": "Easy On Me",
+          "track_id": "11fc527d-779f-522c-86da-965973217924",
+          "transformation_score": null
+        },
+        {
+          "clue_score": 0.0,
+          "display_title": "Arctic Monkeys - I Wanna Be Yours",
+          "embedding_score": 0.9961,
+          "evidence": [
+            "Fingerprint candidate confidence contributes 43%.",
+            "No direct metadata clue overlap; semantic CLAP/MuQ search is the research upgrade.",
+            "Local spectral embeddings are fused now; MERT/MuQ/CLAP remain the next model layer."
+          ],
+          "fingerprint_score": 0.4254,
+          "orchestration_version": "0.3.0",
+          "score": 0.4088,
+          "semantic_clue_score": null,
+          "source": "fingerprint+metadata-clues",
+          "title": "I Wanna Be Yours",
+          "track_id": "df9f4284-423a-5af6-964c-102b733f22c5",
+          "transformation_score": null
+        },
+        {
+          "clue_score": 0.1111,
+          "display_title": "Adele - Hello",
+          "embedding_score": 0.9582,
+          "evidence": [
+            "Fingerprint candidate confidence contributes 21%.",
+            "Text clues overlap with catalog metadata at 11%.",
+            "Local spectral embeddings are fused now; MERT/MuQ/CLAP remain the next model layer."
+          ],
+          "fingerprint_score": 0.2084,
+          "orchestration_version": "0.3.0",
+          "score": 0.2789,
+          "semantic_clue_score": null,
+          "source": "fingerprint+metadata-clues",
+          "title": "Hello",
+          "track_id": "8fe4e173-7e0f-5e3c-b6d9-0b29b072179e",
+          "transformation_score": null
+        }
+      ],
+      "clues": [
+        {
+          "created_at": "2026-06-14T22:57:30.237111+00:00",
+          "values": {
+            "era": "2010s",
+            "lyrics": "rolling in the deep",
+            "memory": "Adele rolling chorus",
+            "mood": "dramatic pop soul"
+          }
+        }
+      ],
+      "created_at": "2026-06-14T22:57:29.430454+00:00",
+      "matches": [
+        {
+          "aligned_hashes": 4855,
+          "artist": "Adele",
+          "best_offset_bins": 237,
+          "confidence": 0.99,
+          "display_title": "Adele - Rolling in the Deep",
+          "duration_seconds": 228.12,
+          "embedding_model": "spectral-stat-v1",
+          "embedding_score": 0.9758,
+          "evidence": [
+            "4855 hashes agree on one time offset.",
+            "317173 total hash hits in the catalog track.",
+            "1.5% of hits support the strongest alignment.",
+            "Local spectral embedding similarity is 98%."
+          ],
+          "filename": "Adele - Rolling in the Deep.mp3",
+          "offset_agreement": 0.0153,
+          "raw_hash_hits": 317173,
+          "title": "Rolling in the Deep",
+          "track_id": "cd66c51d-a56d-5107-b7c9-87eb0a8cc831"
+        },
+        {
+          "aligned_hashes": 2266,
+          "artist": "Adele",
+          "best_offset_bins": -10,
+          "confidence": 0.6533,
+          "display_title": "Adele - When We Were Young",
+          "duration_seconds": 290.928,
+          "embedding_model": "spectral-stat-v1",
+          "embedding_score": 0.9552,
+          "evidence": [
+            "2266 hashes agree on one time offset.",
+            "622082 total hash hits in the catalog track.",
+            "0.4% of hits support the strongest alignment.",
+            "Local spectral embedding similarity is 96%."
+          ],
+          "filename": "Adele - When We Were Young.mp3",
+          "offset_agreement": 0.0036,
+          "raw_hash_hits": 622082,
+          "title": "When We Were Young",
+          "track_id": "2f05f9e5-5a74-544b-b3ae-7ee72f96819c"
+        },
+        {
+          "aligned_hashes": 1743,
+          "artist": "Adele",
+          "best_offset_bins": 44,
+          "confidence": 0.5032,
+          "display_title": "Adele - Easy On Me",
+          "duration_seconds": 224.736,
+          "embedding_model": "spectral-stat-v1",
+          "embedding_score": 0.9968,
+          "evidence": [
+            "1743 hashes agree on one time offset.",
+            "271715 total hash hits in the catalog track.",
+            "0.6% of hits support the strongest alignment.",
+            "Local spectral embedding similarity is 100%."
+          ],
+          "filename": "Adele - Easy On Me.mp3",
+          "offset_agreement": 0.0064,
+          "raw_hash_hits": 271715,
+          "title": "Easy On Me",
+          "track_id": "11fc527d-779f-522c-86da-965973217924"
+        },
+        {
+          "aligned_hashes": 1473,
+          "artist": "Arctic Monkeys",
+          "best_offset_bins": 266,
+          "confidence": 0.4254,
+          "display_title": "Arctic Monkeys - I Wanna Be Yours",
+          "duration_seconds": 183.984,
+          "embedding_model": "spectral-stat-v1",
+          "embedding_score": 0.9961,
+          "evidence": [
+            "1473 hashes agree on one time offset.",
+            "228272 total hash hits in the catalog track.",
+            "0.7% of hits support the strongest alignment.",
+            "Local spectral embedding similarity is 100%."
+          ],
+          "filename": "Arctic Monkeys - I Wanna Be Yours.mp3",
+          "offset_agreement": 0.0065,
+          "raw_hash_hits": 228272,
+          "title": "I Wanna Be Yours",
+          "track_id": "df9f4284-423a-5af6-964c-102b733f22c5"
+        },
+        {
+          "aligned_hashes": 720,
+          "artist": "Adele",
+          "best_offset_bins": 113,
+          "confidence": 0.2084,
+          "display_title": "Adele - Hello",
+          "duration_seconds": 295.536,
+          "embedding_model": "spectral-stat-v1",
+          "embedding_score": 0.9582,
+          "evidence": [
+            "720 hashes agree on one time offset.",
+            "127368 total hash hits in the catalog track.",
+            "0.6% of hits support the strongest alignment.",
+            "Local spectral embedding similarity is 96%."
+          ],
+          "filename": "Adele - Hello.mp3",
+          "offset_agreement": 0.0057,
+          "raw_hash_hits": 127368,
+          "title": "Hello",
+          "track_id": "8fe4e173-7e0f-5e3c-b6d9-0b29b072179e"
+        }
+      ],
+      "notes": [
+        "Top candidate has 99% confidence.",
+        "Fingerprint evidence is strong enough for the MVP match-found state."
+      ],
+      "orchestration": {
+        "active_stages": [
+          "classic_fingerprint_match",
+          "local_spectral_embedding_similarity",
+          "metadata_clue_rerank"
+        ],
+        "pending_model_stages": [
+          "mert_embedding_similarity",
+          "muq_transformation_similarity",
+          "clap_semantic_clue_retrieval"
+        ],
+        "version": "0.3.0",
+        "weights": {
+          "embedding": 0.12,
+          "fingerprint": 0.68,
+          "metadata_clue": 0.2,
+          "semantic_clue": 0.0,
+          "transformation": 0.0
+        }
+      },
+      "original_filename": "Adele-Rolling-in-the-Deep-clip.mp3",
+      "status": "match_found",
+      "updated_at": "2026-06-14T22:57:30.237549+00:00",
+      "upload_path": "/Users/ludde/Documents/Shazam App/application/data/uploads/68d13988-f052-4c4c-bc7b-61d8a803b674.mp3"
+    },
+    "87fba7dc-790c-431e-ab90-3cb2f655a999": {
+      "case_id": "87fba7dc-790c-431e-ab90-3cb2f655a999",
+      "clip_fingerprints": 32985,
+      "clue_suggestions": [
+        {
+          "clue_score": 0.4444,
+          "display_title": "Adele - Rolling in the Deep",
+          "embedding_score": null,
+          "evidence": [
+            "Fingerprint candidate confidence contributes 99%.",
+            "Text clues overlap with catalog metadata at 44%.",
+            "Embedding and transformed-audio scores are reserved for the next model layer."
+          ],
+          "fingerprint_score": 0.99,
+          "orchestration_version": "0.2.0",
+          "score": 0.87,
+          "semantic_clue_score": null,
+          "source": "fingerprint+metadata-clues",
+          "title": "Rolling in the Deep",
+          "track_id": "cd66c51d-a56d-5107-b7c9-87eb0a8cc831",
+          "transformation_score": null
+        },
+        {
+          "clue_score": 0.1111,
+          "display_title": "Adele - When We Were Young",
+          "embedding_score": null,
+          "evidence": [
+            "Fingerprint candidate confidence contributes 65%.",
+            "Text clues overlap with catalog metadata at 11%.",
+            "Embedding and transformed-audio scores are reserved for the next model layer."
+          ],
+          "fingerprint_score": 0.6533,
+          "orchestration_version": "0.2.0",
+          "score": 0.534,
+          "semantic_clue_score": null,
+          "source": "fingerprint+metadata-clues",
+          "title": "When We Were Young",
+          "track_id": "2f05f9e5-5a74-544b-b3ae-7ee72f96819c",
+          "transformation_score": null
+        },
+        {
+          "clue_score": 0.1111,
+          "display_title": "Adele - Easy On Me",
+          "embedding_score": null,
+          "evidence": [
+            "Fingerprint candidate confidence contributes 50%.",
+            "Text clues overlap with catalog metadata at 11%.",
+            "Embedding and transformed-audio scores are reserved for the next model layer."
+          ],
+          "fingerprint_score": 0.5032,
+          "orchestration_version": "0.2.0",
+          "score": 0.4169,
+          "semantic_clue_score": null,
+          "source": "fingerprint+metadata-clues",
+          "title": "Easy On Me",
+          "track_id": "11fc527d-779f-522c-86da-965973217924",
+          "transformation_score": null
+        },
+        {
+          "clue_score": 0.0,
+          "display_title": "Arctic Monkeys - I Wanna Be Yours",
+          "embedding_score": null,
+          "evidence": [
+            "Fingerprint candidate confidence contributes 43%.",
+            "No direct metadata clue overlap; semantic CLAP/MuQ search is the research upgrade.",
+            "Embedding and transformed-audio scores are reserved for the next model layer."
+          ],
+          "fingerprint_score": 0.4254,
+          "orchestration_version": "0.2.0",
+          "score": 0.3318,
+          "semantic_clue_score": null,
+          "source": "fingerprint+metadata-clues",
+          "title": "I Wanna Be Yours",
+          "track_id": "df9f4284-423a-5af6-964c-102b733f22c5",
+          "transformation_score": null
+        },
+        {
+          "clue_score": 0.1111,
+          "display_title": "Adele - Hello",
+          "embedding_score": null,
+          "evidence": [
+            "Fingerprint candidate confidence contributes 21%.",
+            "Text clues overlap with catalog metadata at 11%.",
+            "Embedding and transformed-audio scores are reserved for the next model layer."
+          ],
+          "fingerprint_score": 0.2084,
+          "orchestration_version": "0.2.0",
+          "score": 0.187,
+          "semantic_clue_score": null,
+          "source": "fingerprint+metadata-clues",
+          "title": "Hello",
+          "track_id": "8fe4e173-7e0f-5e3c-b6d9-0b29b072179e",
+          "transformation_score": null
+        }
+      ],
+      "clues": [
+        {
+          "created_at": "2026-06-14T22:42:49.540824+00:00",
+          "values": {
+            "era": "2010s",
+            "lyrics": "rolling in the deep",
+            "memory": "Adele rolling chorus",
+            "mood": "dramatic pop soul"
+          }
+        }
+      ],
+      "created_at": "2026-06-14T22:41:02.363737+00:00",
+      "matches": [
+        {
+          "aligned_hashes": 4855,
+          "artist": "Adele",
+          "best_offset_bins": 237,
+          "confidence": 0.99,
+          "display_title": "Adele - Rolling in the Deep",
+          "duration_seconds": 228.12,
+          "evidence": [
+            "4855 hashes agree on one time offset.",
+            "317173 total hash hits in the catalog track.",
+            "1.5% of hits support the strongest alignment."
+          ],
+          "filename": "Adele - Rolling in the Deep.mp3",
+          "offset_agreement": 0.0153,
+          "raw_hash_hits": 317173,
+          "title": "Rolling in the Deep",
+          "track_id": "cd66c51d-a56d-5107-b7c9-87eb0a8cc831"
+        },
+        {
+          "aligned_hashes": 2266,
+          "artist": "Adele",
+          "best_offset_bins": -10,
+          "confidence": 0.6533,
+          "display_title": "Adele - When We Were Young",
+          "duration_seconds": 290.928,
+          "evidence": [
+            "2266 hashes agree on one time offset.",
+            "622082 total hash hits in the catalog track.",
+            "0.4% of hits support the strongest alignment."
+          ],
+          "filename": "Adele - When We Were Young.mp3",
+          "offset_agreement": 0.0036,
+          "raw_hash_hits": 622082,
+          "title": "When We Were Young",
+          "track_id": "2f05f9e5-5a74-544b-b3ae-7ee72f96819c"
+        },
+        {
+          "aligned_hashes": 1743,
+          "artist": "Adele",
+          "best_offset_bins": 44,
+          "confidence": 0.5032,
+          "display_title": "Adele - Easy On Me",
+          "duration_seconds": 224.736,
+          "evidence": [
+            "1743 hashes agree on one time offset.",
+            "271715 total hash hits in the catalog track.",
+            "0.6% of hits support the strongest alignment."
+          ],
+          "filename": "Adele - Easy On Me.mp3",
+          "offset_agreement": 0.0064,
+          "raw_hash_hits": 271715,
+          "title": "Easy On Me",
+          "track_id": "11fc527d-779f-522c-86da-965973217924"
+        },
+        {
+          "aligned_hashes": 1473,
+          "artist": "Arctic Monkeys",
+          "best_offset_bins": 266,
+          "confidence": 0.4254,
+          "display_title": "Arctic Monkeys - I Wanna Be Yours",
+          "duration_seconds": 183.984,
+          "evidence": [
+            "1473 hashes agree on one time offset.",
+            "228272 total hash hits in the catalog track.",
+            "0.7% of hits support the strongest alignment."
+          ],
+          "filename": "Arctic Monkeys - I Wanna Be Yours.mp3",
+          "offset_agreement": 0.0065,
+          "raw_hash_hits": 228272,
+          "title": "I Wanna Be Yours",
+          "track_id": "df9f4284-423a-5af6-964c-102b733f22c5"
+        },
+        {
+          "aligned_hashes": 720,
+          "artist": "Adele",
+          "best_offset_bins": 113,
+          "confidence": 0.2084,
+          "display_title": "Adele - Hello",
+          "duration_seconds": 295.536,
+          "evidence": [
+            "720 hashes agree on one time offset.",
+            "127368 total hash hits in the catalog track.",
+            "0.6% of hits support the strongest alignment."
+          ],
+          "filename": "Adele - Hello.mp3",
+          "offset_agreement": 0.0057,
+          "raw_hash_hits": 127368,
+          "title": "Hello",
+          "track_id": "8fe4e173-7e0f-5e3c-b6d9-0b29b072179e"
+        }
+      ],
+      "notes": [
+        "Top candidate has 99% confidence.",
+        "Fingerprint evidence is strong enough for the MVP match-found state."
+      ],
+      "orchestration": {
+        "active_stages": [
+          "classic_fingerprint_match",
+          "metadata_clue_rerank"
+        ],
+        "pending_model_stages": [
+          "mert_embedding_similarity",
+          "muq_transformation_similarity",
+          "clap_semantic_clue_retrieval"
+        ],
+        "version": "0.2.0",
+        "weights": {
+          "embedding": 0.0,
+          "fingerprint": 0.78,
+          "metadata_clue": 0.22,
+          "semantic_clue": 0.0,
+          "transformation": 0.0
+        }
+      },
+      "original_filename": "Adele-Rolling-in-the-Deep-clip.mp3",
+      "status": "match_found",
+      "updated_at": "2026-06-14T22:42:49.558247+00:00",
+      "upload_path": "/Users/ludde/Documents/Shazam App/application/data/uploads/87fba7dc-790c-431e-ab90-3cb2f655a999.mp3"
+    },
+    "abaafc1f-721e-42ec-9eae-e6e440895852": {
+      "case_id": "abaafc1f-721e-42ec-9eae-e6e440895852",
+      "clip_fingerprints": 49275,
+      "clue_suggestions": [
+        {
+          "clue_score": 0.0,
+          "display_title": "Adele - When We Were Young",
+          "embedding_score": 0.9651,
+          "evidence": [
+            "Fingerprint candidate confidence contributes 57%.",
+            "No direct metadata clue overlap; semantic CLAP/MuQ search is the research upgrade.",
+            "Local spectral embeddings are fused now; MERT/MuQ/CLAP remain the next model layer."
+          ],
+          "fingerprint_score": 0.5727,
+          "orchestration_version": "0.3.0",
+          "score": 0.5052,
+          "semantic_clue_score": null,
+          "source": "fingerprint+metadata-clues",
+          "title": "When We Were Young",
+          "track_id": "2f05f9e5-5a74-544b-b3ae-7ee72f96819c",
+          "transformation_score": null
+        },
+        {
+          "clue_score": 0.0,
+          "display_title": "Arctic Monkeys - I Wanna Be Yours",
+          "embedding_score": 0.9851,
+          "evidence": [
+            "Fingerprint candidate confidence contributes 47%.",
+            "No direct metadata clue overlap; semantic CLAP/MuQ search is the research upgrade.",
+            "Local spectral embeddings are fused now; MERT/MuQ/CLAP remain the next model layer."
+          ],
+          "fingerprint_score": 0.4695,
+          "orchestration_version": "0.3.0",
+          "score": 0.4375,
+          "semantic_clue_score": null,
+          "source": "fingerprint+metadata-clues",
+          "title": "I Wanna Be Yours",
+          "track_id": "df9f4284-423a-5af6-964c-102b733f22c5",
+          "transformation_score": null
+        },
+        {
+          "clue_score": 0.0,
+          "display_title": "Arctic Monkeys - Do I Wanna Know",
+          "embedding_score": 0.9891,
+          "evidence": [
+            "Fingerprint candidate confidence contributes 34%.",
+            "No direct metadata clue overlap; semantic CLAP/MuQ search is the research upgrade.",
+            "Local spectral embeddings are fused now; MERT/MuQ/CLAP remain the next model layer."
+          ],
+          "fingerprint_score": 0.3434,
+          "orchestration_version": "0.3.0",
+          "score": 0.3522,
+          "semantic_clue_score": null,
+          "source": "fingerprint+metadata-clues",
+          "title": "Do I Wanna Know",
+          "track_id": "9b930889-aca6-5139-802d-c8a07eecddb2",
+          "transformation_score": null
+        },
+        {
+          "clue_score": 0.0,
+          "display_title": "A$AP Rocky, Skepta - Praise The Lord (Da Shine) (feat. Skepta)",
+          "embedding_score": 0.9832,
+          "evidence": [
+            "Fingerprint candidate confidence contributes 24%.",
+            "No direct metadata clue overlap; semantic CLAP/MuQ search is the research upgrade.",
+            "Local spectral embeddings are fused now; MERT/MuQ/CLAP remain the next model layer."
+          ],
+          "fingerprint_score": 0.242,
+          "orchestration_version": "0.3.0",
+          "score": 0.2825,
+          "semantic_clue_score": null,
+          "source": "fingerprint+metadata-clues",
+          "title": "Praise The Lord (Da Shine) (feat. Skepta)",
+          "track_id": "9e14ebec-a66d-56ab-a93b-928c970bccd0",
+          "transformation_score": null
+        },
+        {
+          "clue_score": 0.0,
+          "display_title": "Ariana Grande - no tears left to cry",
+          "embedding_score": 0.9825,
+          "evidence": [
+            "Fingerprint candidate confidence contributes 24%.",
+            "No direct metadata clue overlap; semantic CLAP/MuQ search is the research upgrade.",
+            "Local spectral embeddings are fused now; MERT/MuQ/CLAP remain the next model layer."
+          ],
+          "fingerprint_score": 0.2376,
+          "orchestration_version": "0.3.0",
+          "score": 0.2795,
+          "semantic_clue_score": null,
+          "source": "fingerprint+metadata-clues",
+          "title": "no tears left to cry",
+          "track_id": "9fc17802-b059-5d10-a26a-996d37018840",
+          "transformation_score": null
+        }
+      ],
+      "clues": [
+        {
+          "created_at": "2026-06-14T23:30:06.475766+00:00",
+          "values": {
+            "era": "Guitar",
+            "lyrics": "Thunderstruck",
+            "memory": "Rap, Rock",
+            "mood": "violent"
+          }
+        }
+      ],
+      "created_at": "2026-06-14T23:29:39.481487+00:00",
+      "matches": [
+        {
+          "aligned_hashes": 2968,
+          "artist": "Adele",
+          "best_offset_bins": -11,
+          "confidence": 0.5727,
+          "display_title": "Adele - When We Were Young",
+          "duration_seconds": 290.928,
+          "embedding_model": "spectral-stat-v1",
+          "embedding_score": 0.9651,
+          "evidence": [
+            "2968 hashes agree on one time offset.",
+            "1180636 total hash hits in the catalog track.",
+            "0.2% of hits support the strongest alignment.",
+            "Local spectral embedding similarity is 97%."
+          ],
+          "filename": "Adele - When We Were Young.mp3",
+          "offset_agreement": 0.0025,
+          "raw_hash_hits": 1180636,
+          "title": "When We Were Young",
+          "track_id": "2f05f9e5-5a74-544b-b3ae-7ee72f96819c"
+        },
+        {
+          "aligned_hashes": 2432,
+          "artist": "Arctic Monkeys",
+          "best_offset_bins": -22,
+          "confidence": 0.4695,
+          "display_title": "Arctic Monkeys - I Wanna Be Yours",
+          "duration_seconds": 183.984,
+          "embedding_model": "spectral-stat-v1",
+          "embedding_score": 0.9851,
+          "evidence": [
+            "2432 hashes agree on one time offset.",
+            "751941 total hash hits in the catalog track.",
+            "0.3% of hits support the strongest alignment.",
+            "Local spectral embedding similarity is 99%."
+          ],
+          "filename": "Arctic Monkeys - I Wanna Be Yours.mp3",
+          "offset_agreement": 0.0032,
+          "raw_hash_hits": 751941,
+          "title": "I Wanna Be Yours",
+          "track_id": "df9f4284-423a-5af6-964c-102b733f22c5"
+        },
+        {
+          "aligned_hashes": 1779,
+          "artist": "Arctic Monkeys",
+          "best_offset_bins": -140,
+          "confidence": 0.3434,
+          "display_title": "Arctic Monkeys - Do I Wanna Know",
+          "duration_seconds": 272.424,
+          "embedding_model": "spectral-stat-v1",
+          "embedding_score": 0.9891,
+          "evidence": [
+            "1779 hashes agree on one time offset.",
+            "744441 total hash hits in the catalog track.",
+            "0.2% of hits support the strongest alignment.",
+            "Local spectral embedding similarity is 99%."
+          ],
+          "filename": "Arctic Monkeys - Do I Wanna Know.mp3",
+          "offset_agreement": 0.0024,
+          "raw_hash_hits": 744441,
+          "title": "Do I Wanna Know",
+          "track_id": "9b930889-aca6-5139-802d-c8a07eecddb2"
+        },
+        {
+          "aligned_hashes": 1251,
+          "artist": "A$AP Rocky, Skepta",
+          "best_offset_bins": 315,
+          "confidence": 0.242,
+          "display_title": "A$AP Rocky, Skepta - Praise The Lord (Da Shine) (feat. Skepta)",
+          "duration_seconds": 205.152,
+          "embedding_model": "spectral-stat-v1",
+          "embedding_score": 0.9832,
+          "evidence": [
+            "1251 hashes agree on one time offset.",
+            "283932 total hash hits in the catalog track.",
+            "0.4% of hits support the strongest alignment.",
+            "Local spectral embedding similarity is 98%."
+          ],
+          "filename": "A$AP Rocky, Skepta - Praise The Lord (Da Shine) (feat. Skepta).mp3",
+          "offset_agreement": 0.0044,
+          "raw_hash_hits": 283932,
+          "title": "Praise The Lord (Da Shine) (feat. Skepta)",
+          "track_id": "9e14ebec-a66d-56ab-a93b-928c970bccd0"
+        },
+        {
+          "aligned_hashes": 1228,
+          "artist": "Ariana Grande",
+          "best_offset_bins": 68,
+          "confidence": 0.2376,
+          "display_title": "Ariana Grande - no tears left to cry",
+          "duration_seconds": 205.944,
+          "embedding_model": "spectral-stat-v1",
+          "embedding_score": 0.9825,
+          "evidence": [
+            "1228 hashes agree on one time offset.",
+            "247319 total hash hits in the catalog track.",
+            "0.5% of hits support the strongest alignment.",
+            "Local spectral embedding similarity is 98%."
+          ],
+          "filename": "Ariana Grande - no tears left to cry.mp3",
+          "offset_agreement": 0.005,
+          "raw_hash_hits": 247319,
+          "title": "no tears left to cry",
+          "track_id": "9fc17802-b059-5d10-a26a-996d37018840"
+        }
+      ],
+      "notes": [
+        "Top candidate has 57% confidence.",
+        "Fingerprint evidence is strong enough for the MVP match-found state."
+      ],
+      "orchestration": {
+        "active_stages": [
+          "classic_fingerprint_match",
+          "local_spectral_embedding_similarity",
+          "metadata_clue_rerank"
+        ],
+        "pending_model_stages": [
+          "mert_embedding_similarity",
+          "muq_transformation_similarity",
+          "clap_semantic_clue_retrieval"
+        ],
+        "version": "0.3.0",
+        "weights": {
+          "embedding": 0.12,
+          "fingerprint": 0.68,
+          "metadata_clue": 0.2,
+          "semantic_clue": 0.0,
+          "transformation": 0.0
+        }
+      },
+      "original_filename": "Snoop Dogg, Wiz Khalifa, Bruno Mars - Young, Wild & Free (feta. Bruno Mars).mp3",
+      "status": "match_found",
+      "updated_at": "2026-06-14T23:30:06.478954+00:00",
+      "upload_path": "/Users/ludde/Documents/Shazam App/application/data/uploads/abaafc1f-721e-42ec-9eae-e6e440895852.mp3"
+    },
+    "abb18937-65d9-4887-ac08-2951a93feaf0": {
+      "case_id": "abb18937-65d9-4887-ac08-2951a93feaf0",
+      "clip_fingerprints": 32985,
+      "clue_suggestions": [
+        {
+          "clue_score": 0.4444,
+          "display_title": "Adele - Rolling in the Deep",
+          "embedding_score": 0.9758,
+          "evidence": [
+            "Fingerprint candidate confidence contributes 99%.",
+            "Text clues overlap with catalog metadata at 44%.",
+            "Local spectral embeddings are fused now; MERT/MuQ/CLAP remain the next model layer."
+          ],
+          "fingerprint_score": 0.99,
+          "orchestration_version": "0.3.0",
+          "score": 0.8792,
+          "semantic_clue_score": null,
+          "source": "fingerprint+metadata-clues",
+          "title": "Rolling in the Deep",
+          "track_id": "cd66c51d-a56d-5107-b7c9-87eb0a8cc831",
+          "transformation_score": null
+        },
+        {
+          "clue_score": 0.1111,
+          "display_title": "Adele - When We Were Young",
+          "embedding_score": 0.9552,
+          "evidence": [
+            "Fingerprint candidate confidence contributes 65%.",
+            "Text clues overlap with catalog metadata at 11%.",
+            "Local spectral embeddings are fused now; MERT/MuQ/CLAP remain the next model layer."
+          ],
+          "fingerprint_score": 0.6533,
+          "orchestration_version": "0.3.0",
+          "score": 0.5811,
+          "semantic_clue_score": null,
+          "source": "fingerprint+metadata-clues",
+          "title": "When We Were Young",
+          "track_id": "2f05f9e5-5a74-544b-b3ae-7ee72f96819c",
+          "transformation_score": null
+        },
+        {
+          "clue_score": 0.1111,
+          "display_title": "Adele - Easy On Me",
+          "embedding_score": 0.9968,
+          "evidence": [
+            "Fingerprint candidate confidence contributes 50%.",
+            "Text clues overlap with catalog metadata at 11%.",
+            "Local spectral embeddings are fused now; MERT/MuQ/CLAP remain the next model layer."
+          ],
+          "fingerprint_score": 0.5032,
+          "orchestration_version": "0.3.0",
+          "score": 0.484,
+          "semantic_clue_score": null,
+          "source": "fingerprint+metadata-clues",
+          "title": "Easy On Me",
+          "track_id": "11fc527d-779f-522c-86da-965973217924",
+          "transformation_score": null
+        },
+        {
+          "clue_score": 0.0,
+          "display_title": "Arctic Monkeys - I Wanna Be Yours",
+          "embedding_score": 0.9961,
+          "evidence": [
+            "Fingerprint candidate confidence contributes 43%.",
+            "No direct metadata clue overlap; semantic CLAP/MuQ search is the research upgrade.",
+            "Local spectral embeddings are fused now; MERT/MuQ/CLAP remain the next model layer."
+          ],
+          "fingerprint_score": 0.4254,
+          "orchestration_version": "0.3.0",
+          "score": 0.4088,
+          "semantic_clue_score": null,
+          "source": "fingerprint+metadata-clues",
+          "title": "I Wanna Be Yours",
+          "track_id": "df9f4284-423a-5af6-964c-102b733f22c5",
+          "transformation_score": null
+        },
+        {
+          "clue_score": 0.1111,
+          "display_title": "Adele - Hello",
+          "embedding_score": 0.9582,
+          "evidence": [
+            "Fingerprint candidate confidence contributes 21%.",
+            "Text clues overlap with catalog metadata at 11%.",
+            "Local spectral embeddings are fused now; MERT/MuQ/CLAP remain the next model layer."
+          ],
+          "fingerprint_score": 0.2084,
+          "orchestration_version": "0.3.0",
+          "score": 0.2789,
+          "semantic_clue_score": null,
+          "source": "fingerprint+metadata-clues",
+          "title": "Hello",
+          "track_id": "8fe4e173-7e0f-5e3c-b6d9-0b29b072179e",
+          "transformation_score": null
+        }
+      ],
+      "clues": [
+        {
+          "created_at": "2026-06-14T23:02:27.286455+00:00",
+          "values": {
+            "era": "2010s",
+            "lyrics": "rolling in the deep",
+            "memory": "Adele rolling chorus",
+            "mood": "dramatic pop soul"
+          }
+        }
+      ],
+      "created_at": "2026-06-14T23:02:26.987511+00:00",
+      "matches": [
+        {
+          "aligned_hashes": 4855,
+          "artist": "Adele",
+          "best_offset_bins": 237,
+          "confidence": 0.99,
+          "display_title": "Adele - Rolling in the Deep",
+          "duration_seconds": 228.12,
+          "embedding_model": "spectral-stat-v1",
+          "embedding_score": 0.9758,
+          "evidence": [
+            "4855 hashes agree on one time offset.",
+            "317173 total hash hits in the catalog track.",
+            "1.5% of hits support the strongest alignment.",
+            "Local spectral embedding similarity is 98%."
+          ],
+          "filename": "Adele - Rolling in the Deep.mp3",
+          "offset_agreement": 0.0153,
+          "raw_hash_hits": 317173,
+          "title": "Rolling in the Deep",
+          "track_id": "cd66c51d-a56d-5107-b7c9-87eb0a8cc831"
+        },
+        {
+          "aligned_hashes": 2266,
+          "artist": "Adele",
+          "best_offset_bins": -10,
+          "confidence": 0.6533,
+          "display_title": "Adele - When We Were Young",
+          "duration_seconds": 290.928,
+          "embedding_model": "spectral-stat-v1",
+          "embedding_score": 0.9552,
+          "evidence": [
+            "2266 hashes agree on one time offset.",
+            "622082 total hash hits in the catalog track.",
+            "0.4% of hits support the strongest alignment.",
+            "Local spectral embedding similarity is 96%."
+          ],
+          "filename": "Adele - When We Were Young.mp3",
+          "offset_agreement": 0.0036,
+          "raw_hash_hits": 622082,
+          "title": "When We Were Young",
+          "track_id": "2f05f9e5-5a74-544b-b3ae-7ee72f96819c"
+        },
+        {
+          "aligned_hashes": 1743,
+          "artist": "Adele",
+          "best_offset_bins": 44,
+          "confidence": 0.5032,
+          "display_title": "Adele - Easy On Me",
+          "duration_seconds": 224.736,
+          "embedding_model": "spectral-stat-v1",
+          "embedding_score": 0.9968,
+          "evidence": [
+            "1743 hashes agree on one time offset.",
+            "271715 total hash hits in the catalog track.",
+            "0.6% of hits support the strongest alignment.",
+            "Local spectral embedding similarity is 100%."
+          ],
+          "filename": "Adele - Easy On Me.mp3",
+          "offset_agreement": 0.0064,
+          "raw_hash_hits": 271715,
+          "title": "Easy On Me",
+          "track_id": "11fc527d-779f-522c-86da-965973217924"
+        },
+        {
+          "aligned_hashes": 1473,
+          "artist": "Arctic Monkeys",
+          "best_offset_bins": 266,
+          "confidence": 0.4254,
+          "display_title": "Arctic Monkeys - I Wanna Be Yours",
+          "duration_seconds": 183.984,
+          "embedding_model": "spectral-stat-v1",
+          "embedding_score": 0.9961,
+          "evidence": [
+            "1473 hashes agree on one time offset.",
+            "228272 total hash hits in the catalog track.",
+            "0.7% of hits support the strongest alignment.",
+            "Local spectral embedding similarity is 100%."
+          ],
+          "filename": "Arctic Monkeys - I Wanna Be Yours.mp3",
+          "offset_agreement": 0.0065,
+          "raw_hash_hits": 228272,
+          "title": "I Wanna Be Yours",
+          "track_id": "df9f4284-423a-5af6-964c-102b733f22c5"
+        },
+        {
+          "aligned_hashes": 720,
+          "artist": "Adele",
+          "best_offset_bins": 113,
+          "confidence": 0.2084,
+          "display_title": "Adele - Hello",
+          "duration_seconds": 295.536,
+          "embedding_model": "spectral-stat-v1",
+          "embedding_score": 0.9582,
+          "evidence": [
+            "720 hashes agree on one time offset.",
+            "127368 total hash hits in the catalog track.",
+            "0.6% of hits support the strongest alignment.",
+            "Local spectral embedding similarity is 96%."
+          ],
+          "filename": "Adele - Hello.mp3",
+          "offset_agreement": 0.0057,
+          "raw_hash_hits": 127368,
+          "title": "Hello",
+          "track_id": "8fe4e173-7e0f-5e3c-b6d9-0b29b072179e"
+        }
+      ],
+      "notes": [
+        "Top candidate has 99% confidence.",
+        "Fingerprint evidence is strong enough for the MVP match-found state."
+      ],
+      "orchestration": {
+        "active_stages": [
+          "classic_fingerprint_match",
+          "local_spectral_embedding_similarity",
+          "metadata_clue_rerank"
+        ],
+        "pending_model_stages": [
+          "mert_embedding_similarity",
+          "muq_transformation_similarity",
+          "clap_semantic_clue_retrieval"
+        ],
+        "version": "0.3.0",
+        "weights": {
+          "embedding": 0.12,
+          "fingerprint": 0.68,
+          "metadata_clue": 0.2,
+          "semantic_clue": 0.0,
+          "transformation": 0.0
+        }
+      },
+      "original_filename": "Adele-Rolling-in-the-Deep-clip.mp3",
+      "status": "match_found",
+      "updated_at": "2026-06-14T23:02:27.286876+00:00",
+      "upload_path": "/Users/ludde/Documents/Shazam App/application/data/uploads/abb18937-65d9-4887-ac08-2951a93feaf0.mp3"
+    },
+    "d91617c3-3126-4909-9bbf-0e90341762ae": {
+      "case_id": "d91617c3-3126-4909-9bbf-0e90341762ae",
+      "clip_fingerprints": 32985,
+      "clues": [],
+      "created_at": "2026-08-02T00:29:13.819044+00:00",
+      "matches": [
+        {
+          "aligned_hashes": 4855,
+          "artist": "Adele",
+          "best_offset_bins": 237,
+          "confidence": 0.99,
+          "display_title": "Adele - Rolling in the Deep",
+          "duration_seconds": 228.12,
+          "embedding_model": "spectral-stat-v1",
+          "embedding_score": 0.9758,
+          "evidence": [
+            "4855 hashes agree on one time offset.",
+            "317173 total hash hits in the catalog track.",
+            "1.5% of hits support the strongest alignment.",
+            "Local spectral embedding similarity is 98%."
+          ],
+          "filename": "Adele - Rolling in the Deep.mp3",
+          "offset_agreement": 0.0153,
+          "raw_hash_hits": 317173,
+          "semantic_model": "semantic-hash-clap-bridge-v1",
+          "title": "Rolling in the Deep",
+          "track_id": "cd66c51d-a56d-5107-b7c9-87eb0a8cc831"
+        },
+        {
+          "aligned_hashes": 2369,
+          "artist": "Creedence Clearwater Revival",
+          "best_offset_bins": -2,
+          "confidence": 0.6828,
+          "display_title": "Creedence Clearwater Revival - Fortunate Son",
+          "duration_seconds": 140.808,
+          "embedding_model": "spectral-stat-v1",
+          "embedding_score": 0.9901,
+          "evidence": [
+            "2369 hashes agree on one time offset.",
+            "868412 total hash hits in the catalog track.",
+            "0.3% of hits support the strongest alignment.",
+            "Local spectral embedding similarity is 99%."
+          ],
+          "filename": "Creedence Clearwater Revival - Fortunate Son.mp3",
+          "offset_agreement": 0.0027,
+          "raw_hash_hits": 868412,
+          "semantic_model": "semantic-hash-clap-bridge-v1",
+          "title": "Fortunate Son",
+          "track_id": "eec739b2-3357-5856-9cde-7799ec992c21"
+        },
+        {
+          "aligned_hashes": 2266,
+          "artist": "Adele",
+          "best_offset_bins": -10,
+          "confidence": 0.6533,
+          "display_title": "Adele - When We Were Young",
+          "duration_seconds": 290.928,
+          "embedding_model": "spectral-stat-v1",
+          "embedding_score": 0.9552,
+          "evidence": [
+            "2266 hashes agree on one time offset.",
+            "622082 total hash hits in the catalog track.",
+            "0.4% of hits support the strongest alignment.",
+            "Local spectral embedding similarity is 96%."
+          ],
+          "filename": "Adele - When We Were Young.mp3",
+          "offset_agreement": 0.0036,
+          "raw_hash_hits": 622082,
+          "semantic_model": "semantic-hash-clap-bridge-v1",
+          "title": "When We Were Young",
+          "track_id": "2f05f9e5-5a74-544b-b3ae-7ee72f96819c"
+        },
+        {
+          "aligned_hashes": 2021,
+          "artist": "Christina Perri",
+          "best_offset_bins": 24,
+          "confidence": 0.5829,
+          "display_title": "Christina Perri - a thousand years",
+          "duration_seconds": 285.144,
+          "embedding_model": "spectral-stat-v1",
+          "embedding_score": 0.9967,
+          "evidence": [
+            "2021 hashes agree on one time offset.",
+            "432545 total hash hits in the catalog track.",
+            "0.5% of hits support the strongest alignment.",
+            "Local spectral embedding similarity is 100%."
+          ],
+          "filename": "Christina Perri - a thousand years.mp3",
+          "offset_agreement": 0.0047,
+          "raw_hash_hits": 432545,
+          "semantic_model": "semantic-hash-clap-bridge-v1",
+          "title": "a thousand years",
+          "track_id": "b36bdcd3-919f-5f40-a164-beec6d110578"
+        },
+        {
+          "aligned_hashes": 1953,
+          "artist": "Coldplay",
+          "best_offset_bins": -83,
+          "confidence": 0.5632,
+          "display_title": "Coldplay - Fix You",
+          "duration_seconds": 295.56,
+          "embedding_model": "spectral-stat-v1",
+          "embedding_score": 0.9261,
+          "evidence": [
+            "1953 hashes agree on one time offset.",
+            "460584 total hash hits in the catalog track.",
+            "0.4% of hits support the strongest alignment.",
+            "Local spectral embedding similarity is 93%."
+          ],
+          "filename": "Coldplay - Fix You.mp3",
+          "offset_agreement": 0.0042,
+          "raw_hash_hits": 460584,
+          "semantic_model": "semantic-hash-clap-bridge-v1",
+          "title": "Fix You",
+          "track_id": "1e3579ff-c711-51c2-b257-829e91fbb7ab"
+        }
+      ],
+      "notes": [
+        "Top candidate has 99% confidence.",
+        "Fingerprint evidence is strong enough for the MVP match-found state."
+      ],
+      "orchestration": {
+        "active_stages": [
+          "classic_fingerprint_match",
+          "local_spectral_embedding_similarity"
+        ],
+        "pending_model_stages": [
+          "mert_embedding_similarity",
+          "muq_transformation_similarity",
+          "pretrained_clap_semantic_clue_retrieval"
+        ],
+        "version": "0.4.0",
+        "weights": {
+          "embedding": 0.12,
+          "fingerprint": 0.6,
+          "metadata_clue": 0.12,
+          "semantic_clue": 0.0,
+          "transformation": 0.0
+        }
+      },
+      "original_filename": "Adele-Rolling-in-the-Deep-clip.mp3",
+      "status": "match_found",
+      "updated_at": "2026-08-02T00:29:13.819542+00:00",
+      "upload_path": "/Users/ludde/Documents/Shazam App/application/data/uploads/d91617c3-3126-4909-9bbf-0e90341762ae.mp3"
     }
   }
 }

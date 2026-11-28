@@ -1,12 +1,12 @@
 from __future__ import annotations
 
 import json
-import re
-from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
 
 from .config import CASES_PATH, DATA_DIR
+from .catalog import rank_catalog_by_clues
+from .orchestration import orchestration_summary, rank_candidates
 
 
 def utc_now() -> str:
@@ -44,8 +44,11 @@ def create_case_record(
         "upload_path": str(upload_path.resolve()),
         "status": result["status"],
         "clip_fingerprints": result["clip_fingerprints"],
+        "music_understanding": result.get("music_understanding"),
+        "model_registry": result.get("model_registry"),
         "matches": result["matches"],
         "clues": [],
+        "orchestration": orchestration_summary(matches=result["matches"]),
         "notes": _case_notes(result),
     }
     cases[case_id] = record
@@ -78,6 +81,7 @@ def add_case_clues(case_id: str, clues: dict) -> dict | None:
     }
     record.setdefault("clues", []).append(clue_record)
     record["clue_suggestions"] = score_clue_suggestions(record, clue_record["values"])
+    record["orchestration"] = orchestration_summary(clue_record["values"], matches=record.get("matches", []))
     record["updated_at"] = utc_now()
     if record["status"] in {"uncertain_match", "no_match"}:
         record["notes"] = _case_notes(record)
@@ -99,32 +103,12 @@ def _summarize_case(record: dict) -> dict:
 
 
 def score_clue_suggestions(record: dict, clue_values: dict, limit: int = 5) -> list[dict]:
-    clue_tokens = _tokens(" ".join(str(value) for value in clue_values.values()))
-    if not clue_tokens:
+    if not any(str(value).strip() for value in clue_values.values()):
         return []
-
-    suggestions = []
-    for index, match in enumerate(record.get("matches", [])):
-        title_tokens = _tokens(match.get("title", ""))
-        artist_tokens = _tokens(match.get("artist", ""))
-        display_tokens = _tokens(match.get("display_title", ""))
-        filename_tokens = _tokens(match.get("filename", ""))
-        overlap = _weighted_overlap(clue_tokens, title_tokens + artist_tokens + display_tokens + filename_tokens)
-        fingerprint_score = float(match.get("confidence", 0.0))
-        score = min(0.99, overlap * 0.22 + fingerprint_score * 0.78)
-        if score > 0:
-            suggestions.append(
-                {
-                    "track_id": match.get("track_id"),
-                    "title": match.get("title"),
-                    "display_title": match.get("display_title", match.get("title")),
-                    "score": round(score, 4),
-                    "evidence": _suggestion_evidence(overlap, fingerprint_score),
-                    "source": "fingerprint+clues",
-                }
-            )
-
-    return sorted(suggestions, key=lambda item: item["score"], reverse=True)[:limit]
+    suggestions = rank_catalog_by_clues(clue_values, matches=record.get("matches", []), limit=limit)
+    if suggestions:
+        return suggestions
+    return rank_candidates(record.get("matches", []), clue_values=clue_values, limit=limit)
 
 
 def _case_notes(result: dict) -> list[str]:
@@ -150,41 +134,3 @@ def _case_notes(result: dict) -> list[str]:
         f"Top candidate is below confidence threshold at {round(top['confidence'] * 100)}%.",
         "Use clue capture, transformed-audio embeddings, or a larger catalog index next.",
     ]
-
-
-def _tokens(value: str) -> list[str]:
-    stop_words = {
-        "the",
-        "and",
-        "with",
-        "feat",
-        "from",
-        "that",
-        "this",
-        "song",
-        "track",
-        "music",
-    }
-    return [
-        token
-        for token in re.findall(r"[a-z0-9]+", value.lower())
-        if len(token) > 2 and token not in stop_words
-    ]
-
-
-def _weighted_overlap(clue_tokens: list[str], candidate_tokens: list[str]) -> float:
-    if not clue_tokens or not candidate_tokens:
-        return 0.0
-    clue_counts = Counter(clue_tokens)
-    candidate_counts = Counter(candidate_tokens)
-    hits = sum(min(count, candidate_counts[token]) for token, count in clue_counts.items())
-    return hits / max(sum(clue_counts.values()), 1)
-
-
-def _suggestion_evidence(overlap: float, fingerprint_score: float) -> list[str]:
-    evidence = [f"Fingerprint candidate confidence contributes {round(fingerprint_score * 100)}%."]
-    if overlap:
-        evidence.append(f"Text clues overlap with catalog metadata at {round(overlap * 100)}%.")
-    else:
-        evidence.append("No direct metadata clue overlap; semantic CLAP/MuQ search is the research upgrade.")
-    return evidence

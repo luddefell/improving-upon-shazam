@@ -7,6 +7,7 @@ def test_case_records_persist_and_accept_clues(tmp_path, monkeypatch):
     case_path = tmp_path / "cases.json"
     monkeypatch.setattr(cases, "CASES_PATH", case_path)
     monkeypatch.setattr(cases, "DATA_DIR", tmp_path)
+    monkeypatch.setattr(cases, "rank_catalog_by_clues", lambda clue_values, matches, limit=5: [])
 
     result = {
         "status": "uncertain",
@@ -29,6 +30,7 @@ def test_case_records_persist_and_accept_clues(tmp_path, monkeypatch):
     )
 
     assert record["case_id"] == "case-1"
+    assert record["orchestration"]["active_stages"] == ["classic_fingerprint_match"]
     assert cases.get_case_record("case-1")["matches"][0]["title"] == "Example Song"
 
     updated = cases.add_case_clues(
@@ -43,6 +45,11 @@ def test_case_records_persist_and_accept_clues(tmp_path, monkeypatch):
 
     assert updated is not None
     assert updated["clues"][0]["values"]["memory"] == "chorus melody"
+    assert updated["orchestration"]["active_stages"] == [
+        "classic_fingerprint_match",
+        "metadata_clue_rerank",
+        "semantic_clue_retrieval",
+    ]
     assert updated["clue_suggestions"][0]["title"] == "Example Song"
     assert updated["clue_suggestions"][0]["score"] > 0
     summaries = cases.list_case_records()

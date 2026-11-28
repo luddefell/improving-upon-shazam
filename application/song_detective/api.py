@@ -1,18 +1,30 @@
 from __future__ import annotations
 
-import shutil
 import uuid
 from pathlib import Path
 
 from fastapi import FastAPI, File, HTTPException, UploadFile
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
+from fastapi.middleware.cors import CORSMiddleware
 
-from .catalog import build_catalog_index, catalog_stats, list_tracks, match_clip, producer_lens, save_catalog_upload
+from .catalog import analyze_music_file, build_catalog_index, catalog_stats, current_index_limit, list_tracks, match_clip, producer_lens, save_catalog_upload
 from .cases import add_case_clues, create_case_record, get_case_record, list_case_records
-from .config import APP_ROOT, DATA_DIR, INTERNAL_UPLOAD_DIR, UPLOAD_DIR
+from .config import APP_ROOT, CORS_ORIGINS, DATA_DIR, INTERNAL_UPLOAD_DIR, MAX_UPLOAD_BYTES, SUPPORTED_AUDIO_SUFFIXES, UPLOAD_DIR
+from .music_models import model_registry
 
-app = FastAPI(title="Song Detective MVP", version="0.1.0")
+app = FastAPI(
+    title="Song Detective API",
+    version="1.0.0",
+    description="Local-first music identification, evidence ranking, and producer analysis.",
+)
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=CORS_ORIGINS,
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 static_dir = APP_ROOT / "static"
 app.mount("/static", StaticFiles(directory=static_dir), name="static")
@@ -25,7 +37,7 @@ def home() -> FileResponse:
 
 @app.post("/api/catalog/index")
 def index_catalog(full: bool = False) -> dict:
-    catalog = build_catalog_index(max_tracks=None if full else 24)
+    catalog = build_catalog_index(max_tracks=None if full else current_index_limit())
     return {
         "track_count": catalog["track_count"],
         "training_track_total": catalog.get("training_track_total", catalog["track_count"]),
@@ -46,11 +58,28 @@ def get_catalog_stats() -> dict:
     return catalog_stats()
 
 
+@app.get("/api/models")
+def get_models() -> dict:
+    return model_registry()
+
+
+@app.post("/api/models/analyze")
+def analyze_music(file: UploadFile = File(...)) -> dict:
+    analysis_id = str(uuid.uuid4())
+    try:
+        destination = _save_upload(file, INTERNAL_UPLOAD_DIR, f"model-{analysis_id}")
+        return analyze_music_file(destination)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    except Exception as exc:
+        raise HTTPException(status_code=400, detail=f"Music model analysis failed: {exc}") from exc
+
+
 @app.post("/api/catalog/tracks")
 def upload_track(file: UploadFile = File(...)) -> dict:
     try:
         saved = save_catalog_upload(file.file, file.filename)
-        catalog = build_catalog_index(max_tracks=24)
+        catalog = build_catalog_index(max_tracks=current_index_limit())
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
     except Exception as exc:
@@ -69,9 +98,11 @@ def upload_track(file: UploadFile = File(...)) -> dict:
 @app.post("/api/cases")
 def create_case(file: UploadFile = File(...)) -> dict:
     case_id = str(uuid.uuid4())
-    destination = _save_upload(file, UPLOAD_DIR, case_id)
     try:
+        destination = _save_upload(file, UPLOAD_DIR, case_id)
         result = match_clip(destination)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
     except Exception as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
     record = create_case_record(
@@ -91,9 +122,11 @@ def internal_index_track(file: UploadFile = File(...)) -> dict:
 @app.post("/internal/match-clip")
 def internal_match_clip(file: UploadFile = File(...)) -> dict:
     clip_id = str(uuid.uuid4())
-    destination = _save_upload(file, INTERNAL_UPLOAD_DIR, clip_id)
     try:
+        destination = _save_upload(file, INTERNAL_UPLOAD_DIR, clip_id)
         return match_clip(destination)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
     except Exception as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
 
@@ -104,6 +137,14 @@ def internal_analyze_track(track_id: str) -> dict:
         return producer_lens(track_id)
     except KeyError as exc:
         raise HTTPException(status_code=404, detail="Track not found") from exc
+
+
+@app.post("/internal/analyze-track")
+def internal_analyze_track_post(payload: dict) -> dict:
+    track_id = str(payload.get("track_id", "")).strip()
+    if not track_id:
+        raise HTTPException(status_code=400, detail="track_id is required")
+    return internal_analyze_track(track_id)
 
 
 @app.get("/api/cases")
@@ -127,7 +168,7 @@ def add_clues(case_id: str, clues: dict) -> dict:
         raise HTTPException(status_code=404, detail="Case not found")
     return {
         **record,
-        "message": "Clues captured. Embedding-based clue ranking is the next research layer.",
+        "message": "Clues saved. CLAP audio-language similarity reranked the catalog when the pretrained runtime was available; the deterministic baseline remains explicit when it was not.",
     }
 
 
@@ -147,9 +188,20 @@ def health() -> dict:
 
 
 def _save_upload(file: UploadFile, directory: Path, stem: str) -> Path:
+    suffix = Path(file.filename or "clip.mp3").suffix.lower() or ".mp3"
+    if suffix not in SUPPORTED_AUDIO_SUFFIXES:
+        raise ValueError(f"Unsupported audio type: {suffix or 'unknown'}")
     directory.mkdir(parents=True, exist_ok=True)
-    suffix = Path(file.filename or "clip.mp3").suffix or ".mp3"
     destination = directory / f"{stem}{suffix}"
-    with destination.open("wb") as handle:
-        shutil.copyfileobj(file.file, handle)
+    written = 0
+    try:
+        with destination.open("wb") as handle:
+            while chunk := file.file.read(1024 * 1024):
+                written += len(chunk)
+                if written > MAX_UPLOAD_BYTES:
+                    raise ValueError(f"Audio upload exceeds the {MAX_UPLOAD_BYTES // (1024 * 1024)} MB limit")
+                handle.write(chunk)
+    except Exception:
+        destination.unlink(missing_ok=True)
+        raise
     return destination
